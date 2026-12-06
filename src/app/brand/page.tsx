@@ -4,7 +4,7 @@ import { BrandClient } from "@/components/BrandClient";
 export const metadata: Metadata = {
   title: "Brand Kit & Identity",
   description:
-    "Huurbaken brand identity system: SVG logo and favicon downloads, institutional color codes, and Google Fonts typography.",
+    "Huurbaken brand identity system: PNG logo and favicon downloads, institutional color codes, and Google Fonts typography.",
 };
 
 export default function BrandPage() {

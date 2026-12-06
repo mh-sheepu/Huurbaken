@@ -8,11 +8,12 @@ Bilingual (**NL | EN**) institutional web application for **Huurbaken** — a fi
 
 ## Brand Identity
 
-### Logo & Favicon (Custom SVG)
+### Logo & Favicon (Custom PNG)
 Geometric safe-harbor monogram combining a pitched residential roof with a lighthouse/beacon light beam (*huur* = rent, *baken* = beacon):
 
-- **Full Horizontal Lockup:** [`public/huurbaken-logo.svg`](./public/huurbaken-logo.svg)
-- **32×32 Favicon:** [`public/favicon.svg`](./public/favicon.svg) (also wired as [`src/app/icon.svg`](./src/app/icon.svg))
+- **Full Horizontal Lockup (Dark):** [`public/huurbaken-logo.png`](./public/huurbaken-logo.png)
+- **Full Horizontal Lockup (Light):** [`public/huurbaken-logo-light.png`](./public/huurbaken-logo-light.png)
+- **Favicon (512×512):** [`public/favicon.png`](./public/favicon.png) (also wired as [`src/app/icon.png`](./src/app/icon.png))
 
 ### Color Palette
 
@@ -48,7 +49,7 @@ Geometric safe-harbor monogram combining a pitched residential roof with a light
 - **Recent Acquisitions (`/transacties`):** Filterable illustrative case studies clearly marked as test data.
 - **Contact (`/contact`):** Direct confidential contact desk with Amsterdam & Frankfurt office details and server-validated `/api/contact` form.
 - **Privacy (`/privacy`):** GDPR / AVG compliance page.
-- **Brand Kit (`/brand`):** Interactive brand guidelines showcase with downloadable SVG logo & favicon files, one-click hex color swatches, and typography specimens.
+- **Brand Kit (`/brand`):** Interactive brand guidelines showcase with downloadable PNG logo & favicon files, one-click hex color swatches, and typography specimens.
 - **Fully Responsive:** Tailored layouts across phone (`320px+`), tablet (`640px–1023px`), and desktop (`1024px+`).
 
 ---

@@ -122,16 +122,16 @@ export function BrandClient() {
             </div>
             <div className="flex flex-wrap gap-2.5">
               <a
-                href="/huurbaken-logo.svg"
-                download="huurbaken-logo.svg"
+                href="/huurbaken-logo.png"
+                download="huurbaken-logo.png"
                 className="inline-flex items-center gap-2 rounded-md bg-navy px-4 py-2.5 text-xs font-semibold text-alabaster transition-colors hover:bg-navy-deep"
               >
                 <Download className="h-3.5 w-3.5 text-copper" />
                 <span>{t.brandKit.downloadLogo}</span>
               </a>
               <a
-                href="/favicon.svg"
-                download="favicon.svg"
+                href="/favicon.png"
+                download="favicon.png"
                 className="inline-flex items-center gap-2 rounded-md border border-hairline bg-alabaster px-4 py-2.5 text-xs font-semibold text-navy transition-colors hover:border-navy/40"
               >
                 <Download className="h-3.5 w-3.5 text-copper" />
@@ -150,7 +150,7 @@ export function BrandClient() {
                 <HuurbakenLogo variant="dark" className="h-12 w-auto" />
               </div>
               <span className="font-mono text-xs text-stone">
-                /public/huurbaken-logo.svg
+                /public/huurbaken-logo.png
               </span>
             </div>
 
@@ -163,7 +163,7 @@ export function BrandClient() {
                 <HuurbakenLogo variant="light" className="h-12 w-auto" />
               </div>
               <span className="font-mono text-xs text-alabaster/60">
-                HuurbakenLogo variant=&quot;light&quot;
+                /public/huurbaken-logo-light.png
               </span>
             </div>
 
@@ -173,9 +173,8 @@ export function BrandClient() {
                 {t.brandKit.faviconLabel}
               </span>
               <div className="flex items-center justify-center gap-4 py-10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/favicon.svg"
+                <Image
+                  src="/favicon.png"
                   alt="Huurbaken Favicon"
                   width={48}
                   height={48}
@@ -183,7 +182,7 @@ export function BrandClient() {
                 />
               </div>
               <span className="font-mono text-[11px] text-stone">
-                /favicon.svg
+                /favicon.png
               </span>
             </div>
           </div>

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description:
     "Verkoop uw verhuurde woning, appartement of beleggingspand direct aan Huurbaken — zonder makelaarskosten, zonder financieringsvoorbehoud en met 100% huurderscontinuïteit.",
   icons: {
-    icon: "/favicon.svg",
+    icon: "/favicon.png",
   },
   openGraph: {
     type: "website",
