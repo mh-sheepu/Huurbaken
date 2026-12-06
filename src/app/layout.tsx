@@ -61,9 +61,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="nl"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col overflow-x-clip bg-alabaster text-ink">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col overflow-x-clip bg-alabaster text-ink"
+      >
         <AppProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

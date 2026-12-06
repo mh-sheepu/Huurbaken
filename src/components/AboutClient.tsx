@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, Compass, Landmark, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { Reveal } from "@/components/Reveal";
 
 const pillarIcons = [Landmark, ShieldCheck, Compass];
 
@@ -15,7 +16,7 @@ export function AboutClient() {
   return (
     <div className="flex flex-col">
       {/* Header Band */}
-      <section className="relative overflow-hidden border-b border-hairline bg-alabaster py-16 sm:py-22">
+      <section className="relative overflow-hidden border-b border-hairline bg-alabaster py-14 sm:py-18 lg:py-20">
         <div className="pointer-events-none absolute inset-0">
           <Image
             src="/images/hero-dutch-residential.jpg"
@@ -42,8 +43,9 @@ export function AboutClient() {
               <span>{t.about.crossBorderBadge}</span>
             </div>
 
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              {t.about.eyebrow}
+            <p className="mt-6 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.about.eyebrow}</span>
             </p>
             <h1 className="mt-3 text-[1.9rem] font-bold leading-tight tracking-tight text-navy sm:text-4xl lg:text-5xl">
               {t.about.title}
@@ -56,15 +58,11 @@ export function AboutClient() {
       </section>
 
       {/* Story + Buy-and-Hold Philosophy */}
-      <section className="bg-surface py-20 sm:py-24">
+      <section className="bg-surface py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-                {t.about.storyTitle}
-              </h2>
-
-              <div className="mt-6 overflow-hidden rounded-xl border border-hairline bg-alabaster shadow-2xs">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <Reveal direction="left" className="lg:col-span-5">
+              <div className="card-institutional overflow-hidden rounded-xl border border-hairline bg-alabaster">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
                     src="/images/about-portfolio.jpg"
@@ -104,38 +102,48 @@ export function AboutClient() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="space-y-5 text-base leading-relaxed text-stone lg:col-span-7">
-              {t.about.storyParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
+            <Reveal direction="right" delay={0.1} className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+                <span className="h-[2px] w-5 bg-copper" />
+                <span>{t.about.crossBorderBadge}</span>
+              </p>
+              <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
+                {t.about.storyTitle}
+              </h2>
+              <div className="mt-6 space-y-5 text-base leading-relaxed text-stone">
+                {t.about.storyParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </Reveal>
           </div>
 
           {/* Three Institutional Pillars */}
           <div className="mt-20 border-t border-hairline pt-16">
-            <h2 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              {t.about.pillarsTitle}
-            </h2>
+            <Reveal direction="up">
+              <h2 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+                {t.about.pillarsTitle}
+              </h2>
+            </Reveal>
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               {t.about.pillars.map((pillar, idx) => {
                 const Icon = pillarIcons[idx] ?? ShieldCheck;
                 return (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-hairline bg-alabaster/65 p-7"
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-alabaster">
-                      <Icon className="h-5 w-5" />
+                  <Reveal key={idx} direction="up" delay={idx * 0.09} className="h-full">
+                    <div className="group h-full rounded-xl border border-hairline bg-alabaster/65 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-navy/30 hover:bg-alabaster hover:shadow-sm">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-alabaster transition-all duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 group-hover:bg-copper group-hover:text-white">
+                        <Icon className="h-5 w-5 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-6" />
+                      </div>
+                      <h3 className="mt-5 text-lg font-bold text-navy">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-stone">
+                        {pillar.description}
+                      </p>
                     </div>
-                    <h3 className="mt-5 text-lg font-bold text-navy">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-stone">
-                      {pillar.description}
-                    </p>
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -144,16 +152,17 @@ export function AboutClient() {
       </section>
 
       {/* Acquisition Criteria */}
-      <section className="border-t border-hairline bg-alabaster py-20 sm:py-24">
+      <section className="border-t border-hairline bg-alabaster py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              {t.about.criteriaEyebrow}
+            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.about.criteriaEyebrow}</span>
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
               {t.about.criteriaTitle}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-stone">
+            <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
               {t.about.criteriaSubtitle}
             </p>
           </div>
@@ -190,7 +199,7 @@ export function AboutClient() {
               </div>
               <Link
                 href="/#waardebepaling"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md bg-copper px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-copper-hover md:w-auto"
+                className="btn-cta btn-cta-on-navy inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md bg-copper px-6 py-3.5 text-sm font-semibold text-white md:w-auto"
               >
                 <span>{t.about.ctaButton}</span>
                 <ArrowRight className="h-4 w-4" />

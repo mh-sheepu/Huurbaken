@@ -32,6 +32,7 @@ export interface Dictionary {
     howItWorks: string;
     about: string;
     transactions: string;
+    contact: string;
     privacy: string;
     cta: string;
     languageLabel: string;
@@ -40,6 +41,7 @@ export interface Dictionary {
   };
   hero: {
     badge: string;
+    badgeMobile: string;
     corridor: string;
     deskStatus: string;
     headline: string;
@@ -350,6 +352,70 @@ export interface Dictionary {
     sampleHeading: string;
     sampleBody: string;
   };
+  contact: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    deskTitle: string;
+    deskSubtitle: string;
+    offices: {
+      city: string;
+      role: string;
+      address: string;
+    }[];
+    directChannels: {
+      emailLabel: string;
+      emailValue: string;
+      phoneLabel: string;
+      phoneValue: string;
+      hoursLabel: string;
+      hoursValue: string;
+    };
+    valuationBox: {
+      title: string;
+      description: string;
+      cta: string;
+    };
+    formTitle: string;
+    formSubtitle: string;
+    topicLabel: string;
+    topics: {
+      key: "property_sale" | "portfolio" | "advisor" | "general";
+      label: string;
+    }[];
+    fields: {
+      fullName: string;
+      fullNamePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      message: string;
+      messagePlaceholder: string;
+      consentPrefix: string;
+      consentLink: string;
+      consentSuffix: string;
+    };
+    submit: string;
+    submitting: string;
+    validation: {
+      nameRequired: string;
+      emailRequired: string;
+      messageRequired: string;
+      consentRequired: string;
+      serverError: string;
+    };
+    confirmation: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      referenceLabel: string;
+      copyReference: string;
+      copiedReference: string;
+      note: string;
+      sendAnother: string;
+    };
+  };
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -363,6 +429,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       howItWorks: "Werkwijze",
       about: "Over ons",
       transactions: "Transacties",
+      contact: "Contact",
       privacy: "Privacy & AVG",
       cta: "Vrijblijvend bod aanvragen",
       languageLabel: "Taal",
@@ -371,6 +438,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     hero: {
       badge: "Duits institutioneel kapitaal · Actief in Nederland & Benelux",
+      badgeMobile: "Duits kapitaal · Actief in NL & Benelux",
       corridor: "Frankfurt am Main · Amsterdam · Utrecht · Rotterdam",
       deskStatus: "Acquisitiedesk actief · Reactie binnen 48 uur",
       headline:
@@ -1112,6 +1180,86 @@ export const dictionaries: Record<Locale, Dictionary> = {
       sampleBody:
         "€180M+ aangekocht · 48 uur vrijblijvend bod · 0% makelaarscourtage · 100% huurderscontinuïteit.",
     },
+    contact: {
+      eyebrow: "Direct Contact",
+      title: "Spreek vertrouwelijk met onze acquisitiedesk",
+      lead: "Heeft u een vraag over de directe verkoop van uw verhuurde woning, een portefeuille of een notariële planning? Laat uw gegevens achter — wij reageren discreet binnen één werkdag.",
+      deskTitle: "Acquisitiedesk Benelux & DACH",
+      deskSubtitle:
+        "Persoonlijk contact met ons eigen acquisitieteam — nooit via externe tussenpersonen of callcenters.",
+      offices: [
+        {
+          city: "Amsterdam",
+          role: "Benelux Acquisitiekantoor",
+          address: "Herengracht 420, 1017 BZ Amsterdam, Nederland",
+        },
+        {
+          city: "Frankfurt am Main",
+          role: "Hoofdkantoor & Kapitaalbeheer",
+          address: "Taunusanlage 8, 60329 Frankfurt am Main, Duitsland",
+        },
+      ],
+      directChannels: {
+        emailLabel: "E-mail acquisitiedesk",
+        emailValue: "acquisitie@huurbaken.eu",
+        phoneLabel: "Directe lijn (illustratief)",
+        phoneValue: "+31 (0)20 894 1240",
+        hoursLabel: "Bereikbaarheid",
+        hoursValue: "Ma – Vr · 08:30 – 18:00 CET",
+      },
+      valuationBox: {
+        title: "Liever direct een indicatief bod?",
+        description:
+          "Vul in 2 minuten onze 3-stappen waardebepaling in voor een vrijblijvend bod binnen 48 uur.",
+        cta: "Naar 3-stappen waardebepaling",
+      },
+      formTitle: "Stuur een vertrouwelijk bericht",
+      formSubtitle:
+        "Uw aanvraag valt onder strikte AVG-geheimhouding en wordt direct toegewezen aan een senior acquisitiemanager.",
+      topicLabel: "Onderwerp van uw bericht",
+      topics: [
+        { key: "property_sale", label: "Verhuurd pand verkopen" },
+        { key: "portfolio", label: "Portefeuille / Familiebezit" },
+        { key: "advisor", label: "Notaris / Adviseur" },
+        { key: "general", label: "Algemene vraag" },
+      ],
+      fields: {
+        fullName: "Volledige naam",
+        fullNamePlaceholder: "Bijv. M. van den Berg",
+        email: "E-mailadres",
+        emailPlaceholder: "naam@voorbeeld.nl",
+        phone: "Telefoonnummer (optioneel)",
+        phonePlaceholder: "+31 6 1234 5678",
+        message: "Uw bericht of toelichting",
+        messagePlaceholder:
+          "Vertel kort waar wij u mee kunnen helpen (bijv. plaats, aantal eenheden of gewenst terugbelmoment)...",
+        consentPrefix:
+          "Ik ga akkoord met de vertrouwelijke verwerking van mijn gegevens volgens het ",
+        consentLink: "privacybeleid (AVG)",
+        consentSuffix: ".",
+      },
+      submit: "Verstuur vertrouwelijk bericht",
+      submitting: "Bericht verzenden...",
+      validation: {
+        nameRequired: "Vul uw volledige naam in.",
+        emailRequired: "Vul een geldig e-mailadres in.",
+        messageRequired: "Schrijf een kort bericht van minimaal 10 tekens.",
+        consentRequired: "Bevestig dat u akkoord gaat met het privacybeleid.",
+        serverError:
+          "Er ging iets mis bij het verzenden. Controleer uw velden en probeer het opnieuw.",
+      },
+      confirmation: {
+        badge: "Bericht ontvangen",
+        title: "Dank u wel — wij nemen binnen één werkdag contact op",
+        subtitle:
+          "Uw bericht is vertrouwelijk geregistreerd bij onze acquisitiedesk. Een vaste contactpersoon neemt spoedig contact met u op.",
+        referenceLabel: "Referentie",
+        copyReference: "Kopieer",
+        copiedReference: "Gekopieerd",
+        note: "Let op: dit is een demonstratie-invoer (testgegevens) zonder opslag van persoonsgegevens.",
+        sendAnother: "Nieuw bericht sturen",
+      },
+    },
   },
   en: {
     meta: {
@@ -1123,6 +1271,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       howItWorks: "How It Works",
       about: "About Us",
       transactions: "Transactions",
+      contact: "Contact",
       privacy: "Privacy & GDPR",
       cta: "Request Non-Binding Offer",
       languageLabel: "Language",
@@ -1131,6 +1280,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     hero: {
       badge: "German Institutional Capital · Active across the Netherlands & Benelux",
+      badgeMobile: "German Capital · NL & Benelux",
       corridor: "Frankfurt am Main · Amsterdam · Utrecht · Rotterdam",
       deskStatus: "Acquisition desk active · 48h direct response",
       headline:
@@ -1871,6 +2021,86 @@ export const dictionaries: Record<Locale, Dictionary> = {
       sampleHeading: "A safe harbor for your tenanted residential property.",
       sampleBody:
         "€180M+ acquired · 48h non-binding offer · 0% broker commission · 100% tenant continuity.",
+    },
+    contact: {
+      eyebrow: "Direct Contact",
+      title: "Speak confidentially with our acquisition desk",
+      lead: "Have a question about selling a rented property directly, divesting a portfolio, or structuring a notary timeline? Leave your details and a senior team member will respond within one business day.",
+      deskTitle: "Benelux & DACH Acquisition Desk",
+      deskSubtitle:
+        "Direct communication with our principal acquisition team — never external brokers or call centers.",
+      offices: [
+        {
+          city: "Amsterdam",
+          role: "Benelux Acquisition Office",
+          address: "Herengracht 420, 1017 BZ Amsterdam, Netherlands",
+        },
+        {
+          city: "Frankfurt am Main",
+          role: "Headquarters & Capital Desk",
+          address: "Taunusanlage 8, 60329 Frankfurt am Main, Germany",
+        },
+      ],
+      directChannels: {
+        emailLabel: "Acquisition Desk Email",
+        emailValue: "acquisition@huurbaken.eu",
+        phoneLabel: "Direct Line (Illustrative)",
+        phoneValue: "+31 (0)20 894 1240",
+        hoursLabel: "Office Hours",
+        hoursValue: "Mon – Fri · 08:30 – 18:00 CET",
+      },
+      valuationBox: {
+        title: "Looking for an indicative offer right away?",
+        description:
+          "Complete our 2-minute 3-step valuation flow to receive a non-binding offer within 48 hours.",
+        cta: "Start 3-Step Valuation",
+      },
+      formTitle: "Send a confidential message",
+      formSubtitle:
+        "Your inquiry is handled under strict EU GDPR confidentiality and routed directly to a senior acquisition manager.",
+      topicLabel: "Topic of your inquiry",
+      topics: [
+        { key: "property_sale", label: "Sell Rented Property" },
+        { key: "portfolio", label: "Portfolio / Family Office" },
+        { key: "advisor", label: "Notary / Advisor" },
+        { key: "general", label: "General Inquiry" },
+      ],
+      fields: {
+        fullName: "Full name",
+        fullNamePlaceholder: "e.g. M. van den Berg",
+        email: "Email address",
+        emailPlaceholder: "name@example.com",
+        phone: "Phone number (optional)",
+        phonePlaceholder: "+31 6 1234 5678",
+        message: "Your message or details",
+        messagePlaceholder:
+          "Briefly share how we can help (e.g. city, unit count, or preferred callback time)...",
+        consentPrefix:
+          "I agree to the confidential processing of my data in accordance with the ",
+        consentLink: "Privacy Policy (GDPR)",
+        consentSuffix: ".",
+      },
+      submit: "Send Confidential Message",
+      submitting: "Sending message...",
+      validation: {
+        nameRequired: "Please enter your full name.",
+        emailRequired: "Please enter a valid email address.",
+        messageRequired: "Please enter a brief message (at least 10 characters).",
+        consentRequired: "Please confirm you accept the privacy policy.",
+        serverError:
+          "Something went wrong while sending your message. Please check your inputs and try again.",
+      },
+      confirmation: {
+        badge: "Message Received",
+        title: "Thank you — we will respond within one business day",
+        subtitle:
+          "Your message has been logged discreetly with our acquisition desk. A dedicated contact person will reach out shortly.",
+        referenceLabel: "Reference",
+        copyReference: "Copy",
+        copiedReference: "Copied",
+        note: "Note: This is an interactive demonstration submission (test data only) with no persistent storage of personal data.",
+        sendAnother: "Send another message",
+      },
     },
   },
 };

@@ -102,6 +102,14 @@ export function Footer() {
                     {t.nav.transactions}
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/contact"
+                    className="text-alabaster/80 transition-colors hover:text-white"
+                  >
+                    {t.nav.contact}
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -270,7 +278,7 @@ export function Footer() {
                 <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
                   <a
                     href={`tel:${AUTHOR_PHONE}`}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-copper px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-copper-hover"
+                    className="btn-cta inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-copper px-4 py-2.5 text-sm font-semibold text-white"
                   >
                     <Phone className="h-4 w-4" />
                     <span>{t.footer.authorModal.callAction}</span>

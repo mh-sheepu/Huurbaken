@@ -45,6 +45,7 @@ Geometric safe-harbor monogram combining a pitched residential roof with a light
 - **Home (`/`):** Hero with embedded Step 1 quick-start widget, centered animated viewport counter Trust Strip (`€180M+`, `48h`, `0%`, `100%`), 3-step How It Works, Huurbaken vs. Traditional Broker comparison (stacked cards on mobile, table on tablet/desktop), What We Buy cards with editorial architectural photography, Valuation Flow, FAQ Accordion, and Institutional Trust Badges.
 - **About (`/over-ons`):** German institutional capital backing, long-term buy-and-hold (*Bestandshalter*) philosophy, and acquisition criteria.
 - **Recent Acquisitions (`/transacties`):** Filterable illustrative case studies clearly marked as test data.
+- **Contact (`/contact`):** Direct confidential contact desk with Amsterdam & Frankfurt office details and server-validated `/api/contact` form.
 - **Privacy (`/privacy`):** GDPR / AVG compliance page.
 - **Brand Kit (`/brand`):** Interactive brand guidelines showcase with downloadable SVG logo & favicon files, one-click hex color swatches, and typography specimens.
 - **Fully Responsive:** Tailored layouts across phone (`320px+`), tablet (`640px–1023px`), and desktop (`1024px+`).

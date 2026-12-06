@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
@@ -11,8 +12,18 @@ export function PrivacyClient() {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="border-b border-hairline bg-alabaster py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-hairline bg-alabaster py-14 sm:py-18 lg:py-20">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/hero-dutch-residential.jpg"
+            alt="Huurbaken GDPR privacy and data protection"
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-18"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-alabaster via-alabaster/94 to-alabaster/78" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-navy"
@@ -21,10 +32,11 @@ export function PrivacyClient() {
             <span>{t.nav.home}</span>
           </Link>
 
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-            {t.privacy.eyebrow}
+          <p className="mt-6 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+            <span className="h-[2px] w-5 bg-copper" />
+            <span>{t.privacy.eyebrow}</span>
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          <h1 className="mt-3 text-[1.9rem] font-bold leading-tight tracking-tight text-navy sm:text-4xl lg:text-5xl">
             {t.privacy.title}
           </h1>
           <p className="mt-2 text-xs font-medium text-stone">
@@ -37,7 +49,7 @@ export function PrivacyClient() {
       </section>
 
       {/* Body */}
-      <section className="bg-surface py-14 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="space-y-10">
             {t.privacy.sections.map((section, idx) => (

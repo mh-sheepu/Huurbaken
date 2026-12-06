@@ -6,6 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, MapPin, Pause, Play, Sparkles } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { Reveal } from "@/components/Reveal";
 
 const SLIDE_DURATION_MS = 6500;
 
@@ -33,38 +34,41 @@ export function StewardshipShowcase() {
   return (
     <section
       aria-labelledby="stewardship-showcase-heading"
-      className="border-y border-hairline bg-alabaster py-18 sm:py-24"
+      className="border-y border-hairline bg-alabaster py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              <span className="h-[2px] w-5 bg-copper" />
-              <span>{t.showcase.eyebrow}</span>
-            </p>
-            <h2
-              id="stewardship-showcase-heading"
-              className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl"
-            >
-              {t.showcase.title}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-stone">
-              {t.showcase.subtitle}
-            </p>
-          </div>
+        <Reveal direction="up">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+                <span className="h-[2px] w-5 bg-copper" />
+                <span>{t.showcase.eyebrow}</span>
+              </p>
+              <h2
+                id="stewardship-showcase-heading"
+                className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl"
+              >
+                {t.showcase.title}
+              </h2>
+              <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
+                {t.showcase.subtitle}
+              </p>
+            </div>
 
-          <Link
-            href="/over-ons"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy underline decoration-copper/60 underline-offset-4 transition-colors hover:text-copper"
-          >
-            <span>{t.showcase.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+            <Link
+              href="/over-ons"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy underline decoration-copper/60 underline-offset-4 transition-colors hover:text-copper"
+            >
+              <span>{t.showcase.ctaLabel}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
 
         {/* Cinematic Visual Walkthrough Frame */}
-        <div className="card-institutional mt-10 overflow-hidden rounded-2xl border border-hairline bg-navy text-alabaster sm:mt-12">
+        <Reveal direction="scale" delay={0.1}>
+          <div className="card-institutional mt-10 overflow-hidden rounded-2xl border border-hairline bg-navy text-alabaster sm:mt-12">
           {/* Media Viewport (Video-style Ken Burns Cinema Frame) */}
           <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
             <AnimatePresence mode="wait">
@@ -211,6 +215,7 @@ export function StewardshipShowcase() {
             })}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

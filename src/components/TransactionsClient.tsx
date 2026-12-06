@@ -46,11 +46,22 @@ export function TransactionsClient() {
   return (
     <div className="flex flex-col">
       {/* Header Band */}
-      <section className="border-b border-hairline bg-alabaster py-16 sm:py-22">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-hairline bg-alabaster py-14 sm:py-18 lg:py-20">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/property-multifamily.jpg"
+            alt="Huurbaken residential acquisitions"
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-18"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-alabaster via-alabaster/94 to-alabaster/78" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              {t.transactions.eyebrow}
+            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.transactions.eyebrow}</span>
             </p>
             <h1 className="mt-3 text-[1.9rem] font-bold leading-tight tracking-tight text-navy sm:text-4xl lg:text-5xl">
               {t.transactions.title}
@@ -76,7 +87,7 @@ export function TransactionsClient() {
       </section>
 
       {/* Filter Bar + Case Study Cards */}
-      <section className="bg-surface py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Interactive Filter Pills */}
           <div className="flex flex-wrap items-center gap-2.5">
@@ -142,45 +153,45 @@ export function TransactionsClient() {
 
                     <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                       <div>
-                        <h2 className="text-xl font-bold text-navy sm:text-2xl">
+                        <h2 className="text-xl font-bold leading-snug text-navy sm:text-2xl lg:min-h-[4rem]">
                           {item.title}
                         </h2>
 
-                        {/* Key Metrics Grid */}
-                        <dl className="mt-5 grid grid-cols-1 gap-3.5 rounded-lg border border-hairline bg-surface p-4 text-xs min-[420px]:grid-cols-2 sm:grid-cols-4">
+                        {/* Key Metrics Grid (clean 2x2 so labels never wrap or misalign) */}
+                        <dl className="mt-5 grid grid-cols-1 gap-x-5 gap-y-4 rounded-lg border border-hairline bg-surface p-4 text-xs min-[420px]:grid-cols-2">
                           <div>
-                            <dt className="flex items-center gap-1 text-stone">
-                              <Building2 className="h-3.5 w-3.5 text-navy/60" />
+                            <dt className="flex items-center gap-1.5 whitespace-nowrap text-stone">
+                              <Building2 className="h-3.5 w-3.5 shrink-0 text-navy/60" />
                               <span>{t.transactions.labels.units}</span>
                             </dt>
-                            <dd className="mt-1 font-semibold text-navy">
+                            <dd className="mt-1 text-sm font-semibold text-navy">
                               {item.units}
                             </dd>
                           </div>
                           <div>
-                            <dt className="flex items-center gap-1 text-stone">
-                              <Clock className="h-3.5 w-3.5 text-copper" />
+                            <dt className="flex items-center gap-1.5 whitespace-nowrap text-stone">
+                              <Clock className="h-3.5 w-3.5 shrink-0 text-copper" />
                               <span>{t.transactions.labels.closingSpeed}</span>
                             </dt>
-                            <dd className="mt-1 font-semibold text-forest">
+                            <dd className="mt-1 text-sm font-semibold text-forest">
                               {item.closingSpeed}
                             </dd>
                           </div>
                           <div>
-                            <dt className="flex items-center gap-1 text-stone">
-                              <Calendar className="h-3.5 w-3.5 text-navy/60" />
+                            <dt className="flex items-center gap-1.5 whitespace-nowrap text-stone">
+                              <Calendar className="h-3.5 w-3.5 shrink-0 text-navy/60" />
                               <span>{t.transactions.labels.yearBuilt}</span>
                             </dt>
-                            <dd className="mt-1 font-semibold text-navy tabular-nums">
+                            <dd className="mt-1 text-sm font-semibold text-navy tabular-nums">
                               {item.yearBuilt}
                             </dd>
                           </div>
                           <div>
-                            <dt className="flex items-center gap-1 text-stone">
-                              <Wrench className="h-3.5 w-3.5 text-navy/60" />
+                            <dt className="flex items-center gap-1.5 whitespace-nowrap text-stone">
+                              <Wrench className="h-3.5 w-3.5 shrink-0 text-navy/60" />
                               <span>{t.transactions.labels.condition}</span>
                             </dt>
-                            <dd className="mt-1 font-semibold text-navy">
+                            <dd className="mt-1 text-sm font-semibold text-navy">
                               {item.condition}
                             </dd>
                           </div>
@@ -225,7 +236,7 @@ export function TransactionsClient() {
               </div>
               <Link
                 href="/#waardebepaling"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md bg-copper px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-copper-hover md:w-auto"
+                className="btn-cta btn-cta-on-navy inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-md bg-copper px-6 py-3.5 text-sm font-semibold text-white md:w-auto"
               >
                 <span>{t.transactions.ctaButton}</span>
                 <ArrowRight className="h-4 w-4" />

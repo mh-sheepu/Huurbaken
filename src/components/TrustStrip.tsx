@@ -111,9 +111,13 @@ export function TrustStrip() {
           {t.trustStrip.metrics.map((metric, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 12 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              initial={{ opacity: 0, y: 26 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
+              transition={{
+                duration: 0.85,
+                delay: idx * 0.1,
+                ease: [0.25, 0.1, 0.25, 1],
+              }}
               className="flex w-full flex-col items-center justify-center px-2 text-center sm:px-4 lg:px-7"
             >
               <AnimatedCounter

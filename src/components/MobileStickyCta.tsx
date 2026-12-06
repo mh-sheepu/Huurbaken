@@ -58,7 +58,7 @@ export function MobileStickyCta() {
             </div>
             <a
               href="#waardebepaling"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-copper px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-copper-hover"
+              className="btn-cta inline-flex shrink-0 items-center gap-1.5 rounded-md bg-copper px-4 py-2.5 text-xs font-semibold text-white shadow-xs"
             >
               <span>{t.mobileStickyCta.button}</span>
               <ArrowRight className="h-3.5 w-3.5" />

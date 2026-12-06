@@ -30,6 +30,7 @@ import { TrustStrip } from "@/components/TrustStrip";
 import { TrustBadges } from "@/components/TrustBadges";
 import { StewardshipShowcase } from "@/components/StewardshipShowcase";
 import { MobileStickyCta } from "@/components/MobileStickyCta";
+import { Reveal } from "@/components/Reveal";
 import type { PropertyTypeKey } from "@/lib/i18n";
 
 const heroPropertyIcons: Record<
@@ -125,14 +126,15 @@ export function HomeClient() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Column */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+              initial={{ opacity: 0, x: -44 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
               className="lg:col-span-7"
             >
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-navy/15 bg-surface px-3 py-1.5 text-[11px] font-semibold leading-snug text-navy shadow-2xs sm:px-3.5 sm:text-xs">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-navy/15 bg-surface px-3 py-1.5 text-[11px] font-semibold leading-none text-navy shadow-2xs sm:px-3.5 sm:text-xs">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-forest" />
-                <span>{t.hero.badge}</span>
+                <span className="truncate sm:hidden">{t.hero.badgeMobile}</span>
+                <span className="hidden sm:inline">{t.hero.badge}</span>
               </div>
 
               <h1 className="mt-5 text-[1.9rem] font-bold leading-[1.14] tracking-tight text-navy sm:mt-6 sm:text-4xl md:text-5xl lg:text-[3.25rem]">
@@ -158,14 +160,14 @@ export function HomeClient() {
               <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
                   href="#waardebepaling"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-copper px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-copper-hover sm:w-auto"
+                  className="btn-cta inline-flex w-full items-center justify-center gap-2 rounded-md bg-copper px-6 py-3.5 text-sm font-semibold text-white shadow-xs sm:w-auto"
                 >
                   <span>{t.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
                   href="/transacties"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-5 py-3.5 text-sm font-semibold text-navy transition-colors hover:border-navy/35 hover:bg-alabaster sm:w-auto"
+                  className="btn-cta-secondary inline-flex w-full items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-5 py-3.5 text-sm font-semibold text-navy sm:w-auto"
                 >
                   <span>{t.hero.secondaryCta}</span>
                 </Link>
@@ -174,9 +176,9 @@ export function HomeClient() {
 
             {/* Right Column: Embedded Step 1 Quick-Start Widget */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              initial={{ opacity: 0, x: 44 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.95, delay: 0.12, ease: [0.25, 0.1, 0.25, 1] }}
               className="lg:col-span-5"
             >
               <div className="card-institutional rounded-xl border border-hairline bg-surface p-6 sm:p-7">
@@ -261,44 +263,43 @@ export function HomeClient() {
       {/* HOW IT WORKS (3 STEPS) */}
       <section
         id="werkwijze"
-        className="scroll-mt-24 bg-surface py-20 sm:py-24"
+        className="scroll-mt-24 bg-surface py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <Reveal direction="up" className="max-w-2xl">
             <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
               <span className="h-[2px] w-5 bg-copper" />
               <span>{t.howItWorks.eyebrow}</span>
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
               {t.howItWorks.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-stone">
+            <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
               {t.howItWorks.subtitle}
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {t.howItWorks.steps.map((step) => (
-              <div
-                key={step.number}
-                className="relative flex flex-col rounded-xl border border-hairline bg-alabaster/65 p-7 transition-all hover:border-navy/25 hover:bg-alabaster"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-heading text-3xl font-bold text-navy/25 tabular-nums">
-                    {step.number}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-forest/20 bg-forest/8 px-3 py-1 text-xs font-semibold text-forest">
-                    <Clock className="h-3 w-3" />
-                    <span>{step.duration}</span>
-                  </span>
+            {t.howItWorks.steps.map((step, idx) => (
+              <Reveal key={step.number} direction="up" delay={idx * 0.09} className="h-full">
+                <div className="relative flex h-full flex-col rounded-xl border border-hairline bg-alabaster/65 p-7 transition-all hover:border-navy/25 hover:bg-alabaster">
+                  <div className="flex items-center justify-between">
+                    <span className="font-heading text-3xl font-bold text-navy/25 tabular-nums">
+                      {step.number}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-forest/20 bg-forest/8 px-3 py-1 text-xs font-semibold text-forest">
+                      <Clock className="h-3 w-3" />
+                      <span>{step.duration}</span>
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-bold text-navy">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-stone">
+                    {step.description}
+                  </p>
                 </div>
-                <h3 className="mt-6 text-xl font-bold text-navy">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone">
-                  {step.description}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -308,39 +309,38 @@ export function HomeClient() {
       <StewardshipShowcase />
 
       {/* TYPICAL LANDLORD SELLER SITUATIONS */}
-      <section className="bg-surface py-18 sm:py-22">
+      <section className="bg-surface py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <Reveal direction="up" className="max-w-2xl">
             <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
               <span className="h-[2px] w-5 bg-copper" />
               <span>{t.sellerSituations.eyebrow}</span>
             </p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
               {t.sellerSituations.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-base">
+            <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
               {t.sellerSituations.subtitle}
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.sellerSituations.items.map((item) => {
+            {t.sellerSituations.items.map((item, idx) => {
               const Icon = situationIcons[item.key];
               return (
-                <div
-                  key={item.key}
-                  className="flex flex-col rounded-xl border border-hairline bg-alabaster/55 p-6 shadow-2xs transition-colors hover:border-navy/30 hover:bg-alabaster"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-surface text-navy">
-                    <Icon className="h-4.5 w-4.5 text-copper" />
+                <Reveal key={item.key} direction="up" delay={idx * 0.08} className="h-full">
+                  <div className="group flex h-full flex-col rounded-xl border border-hairline bg-alabaster/55 p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-navy/30 hover:bg-alabaster hover:shadow-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-surface text-copper transition-all duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 group-hover:border-copper group-hover:bg-copper group-hover:text-white">
+                      <Icon className="h-4.5 w-4.5 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-6" />
+                    </div>
+                    <h3 className="mt-4 font-heading text-base font-bold text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-stone sm:text-sm">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-4 font-heading text-base font-bold text-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-stone sm:text-sm">
-                    {item.description}
-                  </p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -348,198 +348,210 @@ export function HomeClient() {
       </section>
 
       {/* COMPARISON TABLE: HUURBAKEN VS TRADITIONAL BROKER */}
-      <section className="border-t border-hairline bg-alabaster py-20 sm:py-24">
+      <section className="border-t border-hairline bg-alabaster py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              {t.comparison.eyebrow}
+          <Reveal direction="up" className="max-w-2xl">
+            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.comparison.eyebrow}</span>
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
               {t.comparison.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-stone">
+            <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
               {t.comparison.subtitle}
             </p>
-          </div>
+          </Reveal>
 
           {/* Mobile Stacked Comparison Cards (< 768px) */}
           <div className="mt-10 space-y-4 md:hidden">
             {t.comparison.rows.map((row, idx) => (
-              <div
-                key={idx}
-                className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-2xs"
-              >
-                <div className="border-b border-hairline bg-alabaster/70 px-4 py-3 text-sm font-bold text-navy">
-                  {row.criterion}
-                </div>
-                <div className="space-y-3 p-4 text-sm">
-                  <div className="rounded-lg border border-forest/20 bg-forest/[0.06] p-3.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-forest">
-                      {t.comparison.columnHuurbaken}
-                    </div>
-                    <div className="mt-1.5 flex items-start gap-2 font-medium text-ink">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-forest text-white">
-                        <Check className="h-2.5 w-2.5" />
-                      </span>
-                      <span>{row.huurbaken}</span>
-                    </div>
+              <Reveal key={idx} direction="up" delay={idx * 0.05}>
+                <div className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-2xs">
+                  <div className="border-b border-hairline bg-alabaster/70 px-4 py-3 text-sm font-bold text-navy">
+                    {row.criterion}
                   </div>
+                  <div className="space-y-3 p-4 text-sm">
+                    <div className="rounded-lg border border-forest/20 bg-forest/[0.06] p-3.5">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-forest">
+                        {t.comparison.columnHuurbaken}
+                      </div>
+                      <div className="mt-1.5 flex items-start gap-2 font-medium text-ink">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-forest text-white">
+                          <Check className="h-2.5 w-2.5" />
+                        </span>
+                        <span>{row.huurbaken}</span>
+                      </div>
+                    </div>
 
-                  <div className="rounded-lg border border-hairline bg-alabaster/50 p-3.5">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-stone">
-                      {t.comparison.columnBroker}
-                    </div>
-                    <div className="mt-1.5 flex items-start gap-2 text-stone">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-stone">
-                        <Minus className="h-2.5 w-2.5" />
-                      </span>
-                      <span>{row.broker}</span>
+                    <div className="rounded-lg border border-hairline bg-alabaster/50 p-3.5">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-stone">
+                        {t.comparison.columnBroker}
+                      </div>
+                      <div className="mt-1.5 flex items-start gap-2 text-stone">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-stone">
+                          <Minus className="h-2.5 w-2.5" />
+                        </span>
+                        <span>{row.broker}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Tablet & Desktop Comparison Table (768px+) */}
-          <div className="mt-12 hidden overflow-hidden rounded-xl border border-hairline bg-surface shadow-xs md:block">
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-hairline">
-                    <th className="w-[26%] px-5 py-5 text-xs font-semibold uppercase tracking-wider text-stone lg:px-6">
-                      {t.comparison.columnCriterion}
-                    </th>
-                    <th className="w-[39%] bg-navy px-5 py-5 text-white lg:px-6">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold">
-                          {t.comparison.columnHuurbaken}
-                        </span>
-                        <span className="rounded-full bg-copper/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                          {t.comparison.recommendedBadge}
-                        </span>
-                      </div>
-                    </th>
-                    <th className="w-[35%] bg-alabaster/70 px-5 py-5 text-sm font-semibold text-stone lg:px-6">
-                      {t.comparison.columnBroker}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-hairline text-sm">
-                  {t.comparison.rows.map((row, idx) => (
-                    <tr key={idx}>
-                      <td className="px-5 py-5 font-semibold text-navy lg:px-6">
-                        {row.criterion}
-                      </td>
-                      <td className="bg-forest/[0.045] px-5 py-5 font-medium text-ink lg:px-6">
-                        <div className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-forest text-white">
-                            <Check className="h-3 w-3" />
+          <Reveal direction="scale" delay={0.08} className="mt-12 hidden md:block">
+            <div className="card-institutional overflow-hidden rounded-xl border border-hairline bg-surface">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-hairline">
+                      <th className="w-[26%] px-5 py-5 text-xs font-semibold uppercase tracking-wider text-stone lg:px-6">
+                        {t.comparison.columnCriterion}
+                      </th>
+                      <th className="w-[39%] bg-navy px-5 py-5 text-white lg:px-6">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold">
+                            {t.comparison.columnHuurbaken}
                           </span>
-                          <span>{row.huurbaken}</span>
-                        </div>
-                      </td>
-                      <td className="px-5 py-5 text-stone lg:px-6">
-                        <div className="flex items-start gap-2.5">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-hairline bg-alabaster text-stone">
-                            <Minus className="h-3 w-3" />
+                          <span className="rounded-full bg-copper/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                            {t.comparison.recommendedBadge}
                           </span>
-                          <span>{row.broker}</span>
                         </div>
-                      </td>
+                      </th>
+                      <th className="w-[35%] bg-alabaster/70 px-5 py-5 text-sm font-semibold text-stone lg:px-6">
+                        {t.comparison.columnBroker}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-hairline text-sm">
+                    {t.comparison.rows.map((row, idx) => (
+                      <tr key={idx}>
+                        <td className="px-5 py-5 font-semibold text-navy lg:px-6">
+                          {row.criterion}
+                        </td>
+                        <td className="bg-forest/[0.045] px-5 py-5 font-medium text-ink lg:px-6">
+                          <div className="flex items-start gap-2.5">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-forest text-white">
+                              <Check className="h-3 w-3" />
+                            </span>
+                            <span>{row.huurbaken}</span>
+                          </div>
+                        </td>
+                        <td className="px-5 py-5 text-stone lg:px-6">
+                          <div className="flex items-start gap-2.5">
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-hairline bg-alabaster text-stone">
+                              <Minus className="h-3 w-3" />
+                            </span>
+                            <span>{row.broker}</span>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* WHAT WE BUY */}
-      <section className="border-t border-hairline bg-surface py-20 sm:py-24">
+      <section className="border-t border-hairline bg-surface py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-                {t.whatWeBuy.eyebrow}
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                {t.whatWeBuy.title}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-stone">
-                {t.whatWeBuy.subtitle}
-              </p>
+          <Reveal direction="up">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+                  <span className="h-[2px] w-5 bg-copper" />
+                  <span>{t.whatWeBuy.eyebrow}</span>
+                </p>
+                <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
+                  {t.whatWeBuy.title}
+                </h2>
+                <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
+                  {t.whatWeBuy.subtitle}
+                </p>
+              </div>
+              <Link
+                href="/over-ons"
+                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy underline decoration-copper/60 underline-offset-4 transition-colors hover:text-copper"
+              >
+                <span>{t.nav.about}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/over-ons"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy underline decoration-copper/60 underline-offset-4 transition-colors hover:text-copper"
-            >
-              <span>{t.nav.about}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {t.whatWeBuy.categories.map((cat) => {
+            {t.whatWeBuy.categories.map((cat, idx) => {
               const Icon = categoryIcons[cat.key] ?? Building2;
               const img = categoryImages[cat.key] ?? categoryImages.multifamily;
+              const sideDirection = idx % 2 === 0 ? "left" : "right";
               return (
-                <div
+                <Reveal
                   key={cat.key}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-hairline bg-alabaster/55 transition-all hover:border-navy/30 hover:bg-alabaster hover:shadow-sm"
+                  direction={sideDirection}
+                  delay={Math.floor(idx / 2) * 0.08}
+                  className="h-full"
                 >
-                  {/* Editorial Architectural Photo Header */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy/10">
-                    <Image
-                      src={img.src}
-                      alt={img.alt[locale]}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-navy/10 to-transparent" />
-                    <div className="absolute top-3.5 right-3.5">
-                      <span className="rounded-full border border-white/25 bg-navy/85 px-3 py-1 text-xs font-semibold text-alabaster backdrop-blur-xs">
-                        {cat.badge}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-3.5 left-4 flex h-10 w-10 items-center justify-center rounded-lg bg-surface/95 text-navy shadow-xs backdrop-blur-xs">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                    <div>
-                      <h3 className="text-xl font-bold text-navy">
-                        {cat.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-stone">
-                        {cat.description}
-                      </p>
+                  <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-alabaster/55 transition-all hover:border-navy/30 hover:bg-alabaster hover:shadow-sm">
+                    {/* Editorial Architectural Photo Header */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy/10">
+                      <Image
+                        src={img.src}
+                        alt={img.alt[locale]}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-navy/10 to-transparent" />
+                      <div className="absolute top-3.5 right-3.5">
+                        <span className="rounded-full border border-white/25 bg-navy/85 px-3 py-1 text-xs font-semibold text-alabaster backdrop-blur-xs">
+                          {cat.badge}
+                        </span>
+                      </div>
+                      <div className="absolute bottom-3.5 left-4 flex h-10 w-10 items-center justify-center rounded-lg bg-surface/95 text-navy shadow-xs backdrop-blur-xs transition-all duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 group-hover:bg-copper group-hover:text-white">
+                        <Icon className="h-5 w-5 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-6" />
+                      </div>
                     </div>
 
-                    <ul className="mt-6 space-y-2 border-t border-hairline pt-5">
-                      {cat.specs.map((spec, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-center gap-2 text-xs font-medium text-ink"
-                        >
-                          <Check className="h-3.5 w-3.5 shrink-0 text-forest" />
-                          <span>{spec}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <h3 className="text-xl font-bold text-navy">
+                          {cat.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-stone">
+                          {cat.description}
+                        </p>
+                      </div>
+
+                      <ul className="mt-6 space-y-2 border-t border-hairline pt-5">
+                        {cat.specs.map((spec, specIdx) => (
+                          <li
+                            key={specIdx}
+                            className="flex items-center gap-2 text-xs font-medium text-ink"
+                          >
+                            <Check className="h-3.5 w-3.5 shrink-0 text-forest" />
+                            <span>{spec}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
 
-          <div className="mt-8 flex items-start gap-3 rounded-lg border border-hairline bg-alabaster p-5 text-sm text-stone">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
-            <p className="leading-relaxed">{t.whatWeBuy.note}</p>
-          </div>
+          <Reveal direction="up" delay={0.1}>
+            <div className="mt-8 flex items-start gap-3 rounded-lg border border-hairline bg-alabaster p-5 text-sm text-stone">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+              <p className="leading-relaxed">{t.whatWeBuy.note}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -547,64 +559,68 @@ export function HomeClient() {
       <ValuationFlow />
 
       {/* FAQ ACCORDION */}
-      <section id="faq" className="scroll-mt-24 bg-surface py-20 sm:py-24">
+      <section id="faq" className="scroll-mt-24 bg-surface py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              {t.faq.eyebrow}
+          <Reveal direction="up" className="text-center">
+            <p className="inline-flex items-center justify-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.faq.eyebrow}</span>
+              <span className="h-[2px] w-5 bg-copper" />
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
               {t.faq.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-stone">
+            <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
               {t.faq.subtitle}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-12 divide-y divide-hairline rounded-xl border border-hairline bg-alabaster/45">
-            {t.faq.items.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx} className="px-5 py-4 sm:px-8 sm:py-5">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
-                  >
-                    <span className="font-heading text-base font-semibold text-navy sm:text-lg">
-                      {item.question}
-                    </span>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                        isOpen
-                          ? "rotate-180 border-navy bg-navy text-white"
-                          : "border-hairline bg-surface text-navy"
-                      }`}
+          <Reveal direction="up" delay={0.1}>
+            <div className="mt-12 divide-y divide-hairline rounded-xl border border-hairline bg-alabaster/45">
+              {t.faq.items.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={idx} className="px-5 py-4 sm:px-8 sm:py-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                     >
-                      <ChevronDown className="h-4 w-4" />
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.22 }}
-                        className="overflow-hidden"
+                      <span className="font-heading text-base font-semibold text-navy sm:text-lg">
+                        {item.question}
+                      </span>
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                          isOpen
+                            ? "rotate-180 border-navy bg-navy text-white"
+                            : "border-hairline bg-surface text-navy"
+                        }`}
                       >
-                        <p className="pt-3.5 pr-2 text-sm leading-relaxed text-stone sm:pt-4 sm:pr-10 sm:text-base">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
+                        <ChevronDown className="h-4 w-4" />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-3.5 pr-2 text-sm leading-relaxed text-stone sm:pt-4 sm:pr-10 sm:text-base">
+                            {item.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
         </div>
       </section>
 

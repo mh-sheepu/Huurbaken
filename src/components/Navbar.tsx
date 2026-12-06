@@ -26,6 +26,7 @@ export function Navbar() {
     { href: "/#werkwijze", label: t.nav.howItWorks, match: "/#werkwijze" },
     { href: "/over-ons", label: t.nav.about, match: "/over-ons" },
     { href: "/transacties", label: t.nav.transactions, match: "/transacties" },
+    { href: "/contact", label: t.nav.contact, match: "/contact" },
   ];
 
   return (
@@ -109,7 +110,7 @@ export function Navbar() {
 
           <Link
             href="/#waardebepaling"
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-copper px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-copper-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+            className="btn-cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-copper px-4 py-2.5 text-sm font-semibold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
           >
             <span>{t.nav.cta}</span>
             <ArrowRight className="h-4 w-4" />
@@ -152,7 +153,7 @@ export function Navbar() {
           <Link
             href="/#waardebepaling"
             onClick={() => setMobileOpen(false)}
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-md bg-copper px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-copper-hover sm:inline-flex"
+            className="btn-cta hidden items-center gap-1.5 whitespace-nowrap rounded-md bg-copper px-3.5 py-2 text-xs font-semibold text-white shadow-xs sm:inline-flex"
           >
             <span>{t.nav.cta}</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -216,7 +217,7 @@ export function Navbar() {
                 <Link
                   href="/#waardebepaling"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-md bg-copper px-4 py-3 text-sm font-semibold text-white hover:bg-copper-hover"
+                  className="btn-cta flex w-full items-center justify-center gap-2 rounded-md bg-copper px-4 py-3 text-sm font-semibold text-white"
                 >
                   <span>{t.nav.cta}</span>
                   <ArrowRight className="h-4 w-4" />

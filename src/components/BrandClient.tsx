@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Check, Copy, Download } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { HuurbakenLogo } from "@/components/HuurbakenLogo";
@@ -74,8 +75,18 @@ export function BrandClient() {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="border-b border-hairline bg-alabaster py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-hairline bg-alabaster py-14 sm:py-18 lg:py-20">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/about-portfolio.jpg"
+            alt="Huurbaken architectural brand identity"
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-18"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-alabaster via-alabaster/94 to-alabaster/78" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone transition-colors hover:text-navy"
@@ -88,7 +99,7 @@ export function BrandClient() {
             <span className="h-[2px] w-5 bg-copper" />
             <span>{t.brandKit.eyebrow}</span>
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-5xl">
+          <h1 className="mt-3 text-[1.9rem] font-bold leading-tight tracking-tight text-navy sm:text-4xl lg:text-5xl">
             {t.brandKit.title}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-stone">
@@ -98,8 +109,8 @@ export function BrandClient() {
       </section>
 
       {/* Logo & Favicon Section */}
-      <section className="bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-surface py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-bold text-navy sm:text-3xl">
@@ -180,8 +191,8 @@ export function BrandClient() {
       </section>
 
       {/* Color Palette */}
-      <section className="border-t border-hairline bg-alabaster py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-t border-hairline bg-alabaster py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-navy sm:text-3xl">
             {t.brandKit.colorsTitle}
           </h2>
@@ -242,8 +253,8 @@ export function BrandClient() {
       </section>
 
       {/* Typography Specimens */}
-      <section className="border-t border-hairline bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-t border-hairline bg-surface py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-navy sm:text-3xl">
             {t.brandKit.typographyTitle}
           </h2>

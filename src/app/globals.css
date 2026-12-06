@@ -69,3 +69,79 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #0F2439;
   color: #F8F7F4;
 }
+
+/* Primary CTA bottom-up fill hover animation */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-cta::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  background-color: var(--navy);
+  transform: translateY(108%);
+  transition: transform 0.38s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.btn-cta:hover:not(:disabled)::before,
+.btn-cta:focus-visible:not(:disabled)::before {
+  transform: translateY(0%);
+}
+
+.btn-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cta > svg {
+  transition: transform 0.32s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.btn-cta:hover:not(:disabled) > svg {
+  transform: translateX(3px);
+}
+
+/* Variant on Deep Slate Navy banners: sweeps Architectural Forest from bottom */
+.btn-cta-on-navy::before {
+  background-color: var(--forest);
+}
+
+/* Secondary outline CTA: sweeps Deep Slate Navy from bottom */
+.btn-cta-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.32s cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 0.32s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.btn-cta-secondary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  background-color: var(--navy);
+  transform: translateY(108%);
+  transition: transform 0.38s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.btn-cta-secondary:hover::before,
+.btn-cta-secondary:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-cta-secondary:hover,
+.btn-cta-secondary:focus-visible {
+  color: var(--alabaster);
+  border-color: var(--navy);
+}
+
+.btn-cta-secondary > * {
+  position: relative;
+  z-index: 1;
+}

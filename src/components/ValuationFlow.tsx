@@ -20,6 +20,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { Reveal } from "@/components/Reveal";
 import type { PropertyTypeKey } from "@/lib/i18n";
 
 const propertyIcons: Record<PropertyTypeKey, React.ComponentType<{ className?: string }>> = {
@@ -202,26 +203,27 @@ export function ValuationFlow() {
   return (
     <section
       id="waardebepaling"
-      className="scroll-mt-24 border-y border-hairline bg-alabaster py-20 sm:py-24"
+      className="scroll-mt-24 border-y border-hairline bg-alabaster py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl">
+        <Reveal direction="up" className="max-w-2xl">
           <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
             <span className="h-[2px] w-5 bg-copper" />
             <span>{t.valuation.eyebrow}</span>
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
             {t.valuation.title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-stone">
+          <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
             {t.valuation.subtitle}
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-12 lg:items-start">
-          {/* Institutional Reassurance Panel (below form on phone/tablet, left on desktop) */}
-          <aside className="order-2 overflow-hidden rounded-xl bg-navy text-alabaster lg:order-1 lg:col-span-4">
+          {/* Institutional Reassurance Panel (enters from left on desktop) */}
+          <Reveal direction="left" className="order-2 lg:order-1 lg:col-span-4">
+            <aside className="overflow-hidden rounded-xl bg-navy text-alabaster">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
                 src="/images/about-portfolio.jpg"
@@ -267,9 +269,11 @@ export function ValuationFlow() {
               </div>
             </div>
           </aside>
+          </Reveal>
 
-          {/* Interactive 3-Step Card (first on phone/tablet, right on desktop) */}
-          <div className="card-institutional order-1 rounded-xl border border-hairline bg-surface p-5 sm:p-8 md:p-10 lg:order-2 lg:col-span-8">
+          {/* Interactive 3-Step Card (enters from right on desktop) */}
+          <Reveal direction="right" delay={0.08} className="order-1 lg:order-2 lg:col-span-8">
+            <div className="card-institutional rounded-xl border border-hairline bg-surface p-5 sm:p-8 md:p-10">
             {submitted ? (
               <motion.div
                 key="confirmation"
@@ -904,7 +908,7 @@ export function ValuationFlow() {
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-copper px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-copper-hover sm:w-auto sm:py-2.5"
+                      className="btn-cta inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-copper px-6 py-3 text-sm font-semibold text-white shadow-xs sm:w-auto sm:py-2.5"
                     >
                       <span>{t.valuation.buttons.next}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -913,7 +917,7 @@ export function ValuationFlow() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-copper px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-copper-hover disabled:opacity-60 sm:w-auto sm:py-2.5"
+                      className="btn-cta inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-copper px-6 py-3 text-sm font-semibold text-white shadow-xs disabled:opacity-60 sm:w-auto sm:py-2.5"
                     >
                       <span>
                         {isSubmitting
@@ -927,6 +931,7 @@ export function ValuationFlow() {
               </form>
             )}
           </div>
+          </Reveal>
         </div>
       </div>
     </section>
