@@ -24,7 +24,7 @@ export function TrustBadges() {
   return (
     <section
       aria-labelledby="trust-badges-heading"
-      className="border-t border-hairline bg-alabaster bg-architectural-grid py-18 sm:py-22"
+      className="border-t border-hairline bg-alabaster py-18 sm:py-22"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">

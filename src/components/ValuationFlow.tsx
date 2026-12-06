@@ -13,6 +13,7 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Copy,
   Home,
   Lock,
   RotateCcw,
@@ -52,7 +53,9 @@ export function ValuationFlow() {
   } = useApp();
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedRef, setCopiedRef] = useState(false);
 
   const indicativeRange = useMemo(() => {
     const cleanRent = Number(formData.annualRent.replace(/[^0-9.]/g, ""));
@@ -72,7 +75,9 @@ export function ValuationFlow() {
 
     const low = Math.round((cleanRent * lowMult) / 5000) * 5000;
     const high = Math.round((cleanRent * highMult) / 5000) * 5000;
-    return { low, high };
+    const mid = (low + high) / 2;
+    const brokerSaved = Math.round((mid * 0.02) / 500) * 500;
+    return { low, high, brokerSaved };
   }, [formData.annualRent, formData.propertyType]);
 
   const validateStep = (step: 1 | 2 | 3): boolean => {
@@ -132,17 +137,56 @@ export function ValuationFlow() {
     if (currentStep === 3) setCurrentStep(2);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateStep(3)) return;
 
+    setServerError("");
     setIsSubmitting(true);
-    setTimeout(() => {
-      const randomDigits = Math.floor(1000 + Math.random() * 9000);
-      setReferenceId(`HB-2026-${randomDigits}`);
+    try {
+      const response = await fetch("/api/valuation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          propertyType: formData.propertyType,
+          cityOrPostal: formData.cityOrPostal,
+          units: formData.units,
+          annualRent: formData.annualRent,
+          timeline: formData.timeline,
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          notes: formData.notes,
+          locale,
+        }),
+      });
+
+      if (!response.ok) {
+        setServerError(t.valuation.serverError);
+        return;
+      }
+
+      const data = (await response.json()) as { referenceId?: string };
+      setReferenceId(
+        data.referenceId || `HB-2026-${Math.floor(1000 + Math.random() * 9000)}`
+      );
       setSubmitted(true);
+    } catch {
+      setServerError(t.valuation.serverError);
+    } finally {
       setIsSubmitting(false);
-    }, 450);
+    }
+  };
+
+  const handleCopyReference = async () => {
+    if (!referenceId) return;
+    try {
+      await navigator.clipboard.writeText(referenceId);
+      setCopiedRef(true);
+      setTimeout(() => setCopiedRef(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
   };
 
   const selectedPropertyLabel =
@@ -163,8 +207,9 @@ export function ValuationFlow() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-            {t.valuation.eyebrow}
+          <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+            <span className="h-[2px] w-5 bg-copper" />
+            <span>{t.valuation.eyebrow}</span>
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             {t.valuation.title}
@@ -176,7 +221,7 @@ export function ValuationFlow() {
 
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-12 lg:items-start">
           {/* Institutional Reassurance Panel (below form on phone/tablet, left on desktop) */}
-          <aside className="order-2 overflow-hidden rounded-xl bg-navy text-alabaster lg:order-1 lg:col-span-4 bg-navy-grid">
+          <aside className="order-2 overflow-hidden rounded-xl bg-navy text-alabaster lg:order-1 lg:col-span-4">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <Image
                 src="/images/about-portfolio.jpg"
@@ -224,7 +269,7 @@ export function ValuationFlow() {
           </aside>
 
           {/* Interactive 3-Step Card (first on phone/tablet, right on desktop) */}
-          <div className="order-1 rounded-xl border border-hairline bg-surface p-5 shadow-sm sm:p-8 md:p-10 lg:order-2 lg:col-span-8">
+          <div className="card-institutional order-1 rounded-xl border border-hairline bg-surface p-5 sm:p-8 md:p-10 lg:order-2 lg:col-span-8">
             {submitted ? (
               <motion.div
                 key="confirmation"
@@ -246,13 +291,32 @@ export function ValuationFlow() {
 
                 {/* Reference + Summary Grid */}
                 <div className="mt-8 rounded-lg border border-hairline bg-alabaster p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-hairline pb-4">
                     <span className="text-xs font-semibold uppercase tracking-wider text-stone">
                       {t.valuation.confirmation.summaryTitle}
                     </span>
-                    <span className="rounded bg-navy px-2.5 py-1 font-mono text-xs font-semibold text-alabaster">
-                      {t.valuation.confirmation.referenceLabel}: {referenceId}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded bg-navy px-2.5 py-1 font-mono text-xs font-semibold text-alabaster">
+                        {t.valuation.confirmation.referenceLabel}: {referenceId}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleCopyReference}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-hairline bg-surface px-2.5 py-1 text-xs font-medium text-navy transition-colors hover:border-navy/40"
+                      >
+                        {copiedRef ? (
+                          <>
+                            <Check className="h-3 w-3 text-forest" />
+                            <span>{t.valuation.confirmation.copiedReference}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3 text-stone" />
+                            <span>{t.valuation.confirmation.copyReference}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   <dl className="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
@@ -396,6 +460,30 @@ export function ValuationFlow() {
                     })}
                   </div>
                 </div>
+
+                {/* Live Selection Breadcrumb on Steps 2 & 3 */}
+                {currentStep > 1 && formData.propertyType && (
+                  <div className="mb-5 flex flex-wrap items-center gap-2 rounded-lg border border-hairline bg-alabaster/80 px-3.5 py-2.5 text-xs text-stone">
+                    <span className="font-semibold text-navy">
+                      {selectedPropertyLabel}
+                    </span>
+                    {formData.cityOrPostal && (
+                      <>
+                        <span className="text-hairline">•</span>
+                        <span>{formData.cityOrPostal}</span>
+                      </>
+                    )}
+                    {formData.units && (
+                      <>
+                        <span className="text-hairline">•</span>
+                        <span className="tabular-nums">
+                          {formData.units}{" "}
+                          {locale === "nl" ? "eenheden" : "units"}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                )}
 
                 {/* Step Header */}
                 <div className="mb-6">
@@ -589,7 +677,7 @@ export function ValuationFlow() {
                         )}
                       </div>
 
-                      {/* Live Preliminary Range Indicator */}
+                      {/* Live Preliminary Range Indicator + Broker Savings */}
                       {indicativeRange && (
                         <div className="rounded-lg border border-forest/20 bg-forest/[0.05] p-4">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -607,6 +695,22 @@ export function ValuationFlow() {
                           <p className="mt-1 text-xs text-stone">
                             {t.valuation.estimatePreview.sublabel}
                           </p>
+
+                          {indicativeRange.brokerSaved >= 1000 && (
+                            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-forest/15 pt-3 text-xs">
+                              <span className="font-medium text-ink">
+                                {t.valuation.estimatePreview.brokerSavingsLabel}
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-forest tabular-nums">
+                                <span>
+                                  ~{formatEuro(indicativeRange.brokerSaved, locale)}
+                                </span>
+                                <span className="font-normal text-stone">
+                                  ({t.valuation.estimatePreview.brokerSavingsNote})
+                                </span>
+                              </span>
+                            </div>
+                          )}
                         </div>
                       )}
 
@@ -774,6 +878,12 @@ export function ValuationFlow() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+
+                {serverError && (
+                  <p className="mt-5 rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800">
+                    {serverError}
+                  </p>
+                )}
 
                 {/* Form Action Footer */}
                 <div className="mt-8 flex flex-col-reverse gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">

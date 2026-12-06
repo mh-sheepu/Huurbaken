@@ -178,7 +178,7 @@ export function AboutClient() {
           </div>
 
           {/* CTA Banner */}
-          <div className="mt-16 rounded-xl bg-navy p-8 text-alabaster sm:p-12 bg-navy-grid">
+          <div className="mt-16 rounded-xl bg-navy p-8 text-alabaster sm:p-12">
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div className="max-w-xl">
                 <h3 className="text-2xl font-bold text-white sm:text-3xl">

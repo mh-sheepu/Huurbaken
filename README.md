@@ -46,6 +46,7 @@ Geometric safe-harbor monogram combining a pitched residential roof with a light
 - **About (`/over-ons`):** German institutional capital backing, long-term buy-and-hold (*Bestandshalter*) philosophy, and acquisition criteria.
 - **Recent Acquisitions (`/transacties`):** Filterable illustrative case studies clearly marked as test data.
 - **Privacy (`/privacy`):** GDPR / AVG compliance page.
+- **Brand Kit (`/brand`):** Interactive brand guidelines showcase with downloadable SVG logo & favicon files, one-click hex color swatches, and typography specimens.
 - **Fully Responsive:** Tailored layouts across phone (`320px+`), tablet (`640px–1023px`), and desktop (`1024px+`).
 
 ---

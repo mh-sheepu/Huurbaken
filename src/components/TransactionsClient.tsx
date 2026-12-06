@@ -46,7 +46,7 @@ export function TransactionsClient() {
   return (
     <div className="flex flex-col">
       {/* Header Band */}
-      <section className="border-b border-hairline bg-alabaster bg-architectural-grid py-16 sm:py-22">
+      <section className="border-b border-hairline bg-alabaster py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
@@ -213,7 +213,7 @@ export function TransactionsClient() {
           </div>
 
           {/* CTA Banner */}
-          <div className="mt-16 rounded-xl bg-navy p-8 text-alabaster sm:p-12 bg-navy-grid">
+          <div className="mt-16 rounded-xl bg-navy p-8 text-alabaster sm:p-12">
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div className="max-w-xl">
                 <h3 className="text-2xl font-bold text-white sm:text-3xl">

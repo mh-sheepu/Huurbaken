@@ -40,6 +40,8 @@ export interface Dictionary {
   };
   hero: {
     badge: string;
+    corridor: string;
+    deskStatus: string;
     headline: string;
     subheadline: string;
     primaryCta: string;
@@ -67,6 +69,35 @@ export interface Dictionary {
       number: string;
       title: string;
       duration: string;
+      description: string;
+    }[];
+  };
+  showcase: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    badge: string;
+    playLabel: string;
+    pauseLabel: string;
+    ctaLabel: string;
+    chapters: {
+      id: string;
+      number: string;
+      tag: string;
+      title: string;
+      caption: string;
+      location: string;
+      metric: string;
+      image: string;
+    }[];
+  };
+  sellerSituations: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: {
+      key: "tax" | "succession" | "retirement" | "esg";
+      title: string;
       description: string;
     }[];
   };
@@ -143,6 +174,8 @@ export interface Dictionary {
       label: string;
       sublabel: string;
       basedOn: string;
+      brokerSavingsLabel: string;
+      brokerSavingsNote: string;
     };
     buttons: {
       back: string;
@@ -166,6 +199,8 @@ export interface Dictionary {
       title: string;
       subtitle: string;
       referenceLabel: string;
+      copyReference: string;
+      copiedReference: string;
       summaryTitle: string;
       nextStepsTitle: string;
       nextSteps: {
@@ -175,6 +210,7 @@ export interface Dictionary {
       }[];
       confidentialityNote: string;
     };
+    serverError: string;
   };
   faq: {
     eyebrow: string;
@@ -269,12 +305,50 @@ export interface Dictionary {
     originBadge: string;
     navTitle: string;
     legalTitle: string;
+    brandKitLink: string;
     contactTitle: string;
     directDesk: string;
     hours: string;
     offices: string;
     copyright: string;
+    builtByPrefix: string;
+    authorModal: {
+      eyebrow: string;
+      nameLabel: string;
+      phoneLabel: string;
+      callAction: string;
+      copyPhone: string;
+      copiedPhone: string;
+      closeLabel: string;
+    };
     disclaimer: string;
+  };
+  mobileStickyCta: {
+    label: string;
+    sublabel: string;
+    button: string;
+  };
+  brandKit: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    logoTitle: string;
+    logoSubtitle: string;
+    lightSurface: string;
+    darkSurface: string;
+    faviconLabel: string;
+    downloadLogo: string;
+    downloadFavicon: string;
+    colorsTitle: string;
+    colorsSubtitle: string;
+    copyHex: string;
+    copiedHex: string;
+    typographyTitle: string;
+    typographySubtitle: string;
+    headingsRole: string;
+    bodyRole: string;
+    sampleHeading: string;
+    sampleBody: string;
   };
 }
 
@@ -297,6 +371,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     hero: {
       badge: "Duits institutioneel kapitaal · Actief in Nederland & Benelux",
+      corridor: "Frankfurt am Main · Amsterdam · Utrecht · Rotterdam",
+      deskStatus: "Acquisitiedesk actief · Reactie binnen 48 uur",
       headline:
         "Verkoop uw verhuurde woning of pand direct — zonder gedoe of makelaarskosten",
       subheadline:
@@ -366,6 +442,83 @@ export const dictionaries: Record<Locale, Dictionary> = {
           duration: "Op uw tempo",
           description:
             "Na een korte, discrete inspectie leggen we de koopovereenkomst vast zonder financieringsvoorbehoud. U kiest de gewenste passeerdatum bij de notaris.",
+        },
+      ],
+    },
+    showcase: {
+      eyebrow: "Een kijkje achter onze werkwijze",
+      title: "Langetermijn rentmeesterschap in beeld",
+      subtitle:
+        "Wij kopen geen vastgoed voor snelle doorverkoop, maar om karakteristieke woonpanden generaties lang zorgvuldig te behouden en te verduurzamen.",
+      badge: "Visuele impressie · DACH & Benelux",
+      playLabel: "Hervat weergave",
+      pauseLabel: "Pauzeer weergave",
+      ctaLabel: "Ontdek onze filosofie",
+      chapters: [
+        {
+          id: "beacon",
+          number: "01",
+          tag: "Stabiel baken",
+          title: "Rust en continuïteit voor verhuurder én huurder",
+          caption:
+            "Discrete off-market acquisitie van karakteristieke woonpanden zonder publieke bezichtigingen of onrust in het pand.",
+          location: "Amsterdam & Utrecht · Woonpanden",
+          metric: "100% huurdersbehoud",
+          image: "/images/showcase-stewardship.jpg",
+        },
+        {
+          id: "capital",
+          number: "02",
+          tag: "Duits eigen kapitaal",
+          title: "Institutionele slagkracht zonder bankvoorbehoud",
+          caption:
+            "Gefinancierd vanuit langjarig Duits familie- en institutioneel vermogen, waardoor iedere notariële overdracht vaststaat.",
+          location: "DACH & Benelux · Bestandshalter",
+          metric: "€180M+ portefeuille",
+          image: "/images/about-portfolio.jpg",
+        },
+        {
+          id: "stewardship",
+          number: "03",
+          tag: "Duurzame opwaardering",
+          title: "Aankoop 'as-is' met focus op toekomstige waarde",
+          caption:
+            "Wij nemen achterstallig onderhoud en verduurzamingsopgaven na overdracht volledig op ons, met respect voor historische architectuur.",
+          location: "Randstad & sterke steden",
+          metric: "Overdracht vanaf 21 dagen",
+          image: "/images/property-multifamily.jpg",
+        },
+      ],
+    },
+    sellerSituations: {
+      eyebrow: "Veelvoorkomende verkoopsituaties",
+      title: "Wanneer verhuurders kiezen voor een directe overdracht",
+      subtitle:
+        "Iedere eigenaar heeft een eigen aanleiding. Wij stemmen snelheid, discretie en overdrachtsdatum volledig af op uw persoonlijke situatie.",
+      items: [
+        {
+          key: "tax",
+          title: "Box 3 & fiscale herstructurering",
+          description:
+            "Heldere overdracht nog vóór een fiscaal peilmoment, met flexibele notariële planning en zekere liquiditeit.",
+        },
+        {
+          key: "succession",
+          title: "Nalatenschap & vermogensopvolging",
+          description:
+            "Ontzorging voor erfgenamen of families die een verhuurd pand zonder bouwkundige garanties of gedoe willen overdragen.",
+        },
+        {
+          key: "retirement",
+          title: "Afbouwen van actief beheer",
+          description:
+            "Voor particuliere verhuurders die het beheer willen beëindigen én zeker willen weten dat trouwe huurders goed achterblijven.",
+        },
+        {
+          key: "esg",
+          title: "Verduurzaming & Wet betaalbare huur",
+          description:
+            "Geen investeringslast voor energielabels of groot onderhoud — wij kopen 'as-is' en nemen het volledige verduurzamingstraject over.",
         },
       ],
     },
@@ -565,6 +718,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         label: "Voorlopige bandbreedte (indicatief)",
         sublabel: "Exclusief definitieve huurlijst- en objectanalyse",
         basedOn: "Op basis van uw opgegeven jaarhuur",
+        brokerSavingsLabel: "Indicatieve besparing makelaarscourtage",
+        brokerSavingsNote: "o.b.v. ~2% incl. btw bij 0% courtage",
       },
       buttons: {
         back: "Vorige stap",
@@ -589,6 +744,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         subtitle:
           "Dank u wel. Uw aanvraag is discreet geregistreerd bij ons acquisitieteam. Een vaste contactpersoon beoordeelt uw dossier persoonlijk.",
         referenceLabel: "Dossierreferentie",
+        copyReference: "Kopieer referentie",
+        copiedReference: "Gekopieerd",
         summaryTitle: "Overzicht van uw aanmelding",
         nextStepsTitle: "Wat gebeurt er nu?",
         nextSteps: [
@@ -609,8 +766,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
           },
         ],
         confidentialityNote:
-          "Let op: dit is een demonstratie-invoer zonder externe verzending. In productie wordt uw aanvraag versleuteld doorgestuurd naar de acquisitiedesk van Huurbaken.",
+          "Let op: dit is een demonstratie-invoer (testgegevens) zonder opslag van persoonsgegevens. In productie wordt uw aanvraag versleuteld doorgestuurd naar de acquisitiedesk van Huurbaken.",
       },
+      serverError:
+        "Er ging iets mis bij het verwerken van uw aanvraag. Controleer uw invoer en probeer het opnieuw.",
     },
     faq: {
       eyebrow: "Veelgestelde vragen",
@@ -904,12 +1063,54 @@ export const dictionaries: Record<Locale, Dictionary> = {
       originBadge: "DACH-kapitaal · Actief in NL & Benelux",
       navTitle: "Navigatie",
       legalTitle: "Juridisch & Zekerheid",
+      brandKitLink: "Brand Kit & Logo's",
       contactTitle: "Acquisitiedesk",
       directDesk: "acquisitie@huurbaken.eu",
       hours: "Ma – Vr · 08:30 – 18:00 CET · Reactie binnen 48 uur",
       offices: "Amsterdam & Frankfurt am Main",
       copyright: "© 2026 Huurbaken. Alle rechten voorbehouden.",
+      builtByPrefix: "Ontwikkeld door",
+      authorModal: {
+        eyebrow: "Ontwikkeld door",
+        nameLabel: "Naam",
+        phoneLabel: "Telefoonnummer",
+        callAction: "Direct bellen",
+        copyPhone: "Kopieer nummer",
+        copiedPhone: "Gekopieerd",
+        closeLabel: "Sluiten",
+      },
       disclaimer: "100% off-market · Geen makelaarskosten · AVG/GDPR-conform",
+    },
+    mobileStickyCta: {
+      label: "Direct verkopen zonder makelaar",
+      sublabel: "Vrijblijvend bod binnen 48 uur",
+      button: "Bod aanvragen",
+    },
+    brandKit: {
+      eyebrow: "Merkidentiteit & Richtlijnen",
+      title: "Huurbaken Brand Kit",
+      lead: "Overzicht van de speciaal ontworpen merkidentiteit voor Huurbaken — inclusief downloadbare SVG-logo's, exacte kleurcodes en typografie voor institutionele rust en vertrouwen.",
+      logoTitle: "Logo & Favicon (SVG)",
+      logoSubtitle:
+        "Geometrisch monogram dat een hellend dak combineert met een vuurtorenlichtstraal (baken) als symbool voor een veilige haven bij directe verkoop.",
+      lightSurface: "Lichte achtergrond (Warm Alabaster)",
+      darkSurface: "Donkere achtergrond (Deep Slate Navy)",
+      faviconLabel: "32×32 Favicon Monogram",
+      downloadLogo: "Download huurbaken-logo.svg",
+      downloadFavicon: "Download favicon.svg",
+      colorsTitle: "Kleurenpalet",
+      colorsSubtitle:
+        "Klik op een kleurstaal om de exacte hex-code direct naar uw klembord te kopiëren.",
+      copyHex: "Kopieer",
+      copiedHex: "Gekopieerd",
+      typographyTitle: "Typografie (Google Fonts)",
+      typographySubtitle:
+        "Architecturale helderheid in koppen gecombineerd met uitstekende leesbaarheid voor financiële cijfers en formulieren.",
+      headingsRole: "Koppen & Display · Weights 500–800",
+      bodyRole: "Broodtekst, UI & Financiële cijfers · Weights 400–600",
+      sampleHeading: "Een veilig baken voor uw verhuurd woonvastgoed.",
+      sampleBody:
+        "€180M+ aangekocht · 48 uur vrijblijvend bod · 0% makelaarscourtage · 100% huurderscontinuïteit.",
     },
   },
   en: {
@@ -930,6 +1131,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     hero: {
       badge: "German Institutional Capital · Active across the Netherlands & Benelux",
+      corridor: "Frankfurt am Main · Amsterdam · Utrecht · Rotterdam",
+      deskStatus: "Acquisition desk active · 48h direct response",
       headline:
         "Sell your rented property directly — without tenant disruption or broker fees",
       subheadline:
@@ -999,6 +1202,83 @@ export const dictionaries: Record<Locale, Dictionary> = {
           duration: "On your schedule",
           description:
             "Following a single discreet inspection, we execute the purchase agreement without financing contingencies. You select the notary closing date that fits your plans.",
+        },
+      ],
+    },
+    showcase: {
+      eyebrow: "Inside Our Stewardship Approach",
+      title: "Long-term European property stewardship in focus",
+      subtitle:
+        "We never acquire for short-term flipping. Every building enters a permanent portfolio dedicated to architectural preservation and resident continuity.",
+      badge: "Visual Walkthrough · DACH & Benelux",
+      playLabel: "Resume reel",
+      pauseLabel: "Pause reel",
+      ctaLabel: "Explore our philosophy",
+      chapters: [
+        {
+          id: "beacon",
+          number: "01",
+          tag: "Safe Harbor",
+          title: "Quiet continuity for landlords and sitting tenants",
+          caption:
+            "Discreet off-market acquisition of established residential buildings with zero public listings or disruptive open houses.",
+          location: "Amsterdam & Utrecht · Residential",
+          metric: "100% tenant continuity",
+          image: "/images/showcase-stewardship.jpg",
+        },
+        {
+          id: "capital",
+          number: "02",
+          tag: "German Equity",
+          title: "Institutional certainty with zero mortgage contingencies",
+          caption:
+            "Funded from long-term German institutional family capital, ensuring every agreed notary closing executes on time.",
+          location: "DACH & Benelux · Bestandshalter",
+          metric: "€180M+ portfolio",
+          image: "/images/about-portfolio.jpg",
+        },
+        {
+          id: "stewardship",
+          number: "03",
+          tag: "ESG Stewardship",
+          title: "Purchased 'as-is' and upgraded for the next generation",
+          caption:
+            "We absorb deferred maintenance and energy-efficiency upgrades post-closing while honoring historic neighborhood character.",
+          location: "Randstad & regional hubs",
+          metric: "Closings from 21 days",
+          image: "/images/property-multifamily.jpg",
+        },
+      ],
+    },
+    sellerSituations: {
+      eyebrow: "Typical Seller Situations",
+      title: "When landlords turn to a direct institutional buyer",
+      subtitle:
+        "Every owner's timeline is unique. We structure speed, confidentiality, and notary handover around your exact objectives.",
+      items: [
+        {
+          key: "tax",
+          title: "Box 3 & fiscal restructuring",
+          description:
+            "Clean execution ahead of tax reference dates with flexible notary scheduling and assured liquidity.",
+        },
+        {
+          key: "succession",
+          title: "Estate & generational succession",
+          description:
+            "Frictionless divestment for heirs or family offices seeking a decisive closing without technical warranties.",
+        },
+        {
+          key: "retirement",
+          title: "Stepping back from active management",
+          description:
+            "Ideal for private landlords retiring from day-to-day management while ensuring long-term tenants remain protected.",
+        },
+        {
+          key: "esg",
+          title: "Sustainability & regulatory capex",
+          description:
+            "Avoid energy-upgrade capital burdens and shifting rent regulations — we purchase 'as-is' and fund long-term ESG improvements.",
         },
       ],
     },
@@ -1198,6 +1478,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         label: "Preliminary indicative range",
         sublabel: "Subject to rent roll review and asset underwriting",
         basedOn: "Based on your entered annual rent",
+        brokerSavingsLabel: "Estimated broker commission saved",
+        brokerSavingsNote: "vs. ~2% incl. VAT at 0% fee",
       },
       buttons: {
         back: "Previous step",
@@ -1222,6 +1504,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
         subtitle:
           "Thank you. Your property details have been logged discreetly with our acquisition desk. A dedicated specialist is reviewing your submission.",
         referenceLabel: "Reference ID",
+        copyReference: "Copy reference",
+        copiedReference: "Copied",
         summaryTitle: "Submission Summary",
         nextStepsTitle: "What happens next?",
         nextSteps: [
@@ -1242,8 +1526,10 @@ export const dictionaries: Record<Locale, Dictionary> = {
           },
         ],
         confidentialityNote:
-          "Note: This is an interactive demonstration flow without external transmission. In production, submissions are encrypted and routed directly to Huurbaken's acquisition desk.",
+          "Note: This is an interactive demonstration flow (test data only) without persistent PII storage. In production, submissions are encrypted and routed directly to Huurbaken's acquisition desk.",
       },
+      serverError:
+        "Something went wrong while submitting your request. Please verify your details and try again.",
     },
     faq: {
       eyebrow: "Frequently Asked Questions",
@@ -1537,12 +1823,54 @@ export const dictionaries: Record<Locale, Dictionary> = {
       originBadge: "DACH Capital · Active in NL & Benelux",
       navTitle: "Navigation",
       legalTitle: "Legal & Governance",
+      brandKitLink: "Brand Kit & SVGs",
       contactTitle: "Acquisition Desk",
       directDesk: "acquisition@huurbaken.eu",
       hours: "Mon – Fri · 08:30 – 18:00 CET · 48h Offer Response",
       offices: "Amsterdam & Frankfurt am Main",
       copyright: "© 2026 Huurbaken. All rights reserved.",
+      builtByPrefix: "Developed by",
+      authorModal: {
+        eyebrow: "Developed by",
+        nameLabel: "Name",
+        phoneLabel: "Phone Number",
+        callAction: "Call Now",
+        copyPhone: "Copy number",
+        copiedPhone: "Copied",
+        closeLabel: "Close",
+      },
       disclaimer: "100% off-market · 0% broker commission · GDPR / AVG compliant",
+    },
+    mobileStickyCta: {
+      label: "Sell directly · 0% commission",
+      sublabel: "Non-binding offer within 48h",
+      button: "Get Offer",
+    },
+    brandKit: {
+      eyebrow: "Brand Identity & Guidelines",
+      title: "Huurbaken Brand Kit",
+      lead: "Complete visual identity system crafted for Huurbaken — including downloadable SVG logo and favicon assets, exact color hex codes, and typography pairings.",
+      logoTitle: "Logo & Favicon (SVG)",
+      logoSubtitle:
+        "A geometric monogram merging a pitched residential roof with a lighthouse beacon beam (baken = beacon), symbolizing a safe harbor for landlords selling tenanted property.",
+      lightSurface: "Light Surface (Warm Alabaster)",
+      darkSurface: "Dark Surface (Deep Slate Navy)",
+      faviconLabel: "32×32 Favicon Monogram",
+      downloadLogo: "Download huurbaken-logo.svg",
+      downloadFavicon: "Download favicon.svg",
+      colorsTitle: "Color Palette",
+      colorsSubtitle:
+        "Click any color swatch below to copy its exact hex value directly to your clipboard.",
+      copyHex: "Copy",
+      copiedHex: "Copied",
+      typographyTitle: "Typography (Google Fonts)",
+      typographySubtitle:
+        "Crisp European architectural authority in headings paired with tabular-numeric clarity for financial data and multi-step forms.",
+      headingsRole: "Headings & Display · Weights 500–800",
+      bodyRole: "Body, UI & Financial Figures · Weights 400–600",
+      sampleHeading: "A safe harbor for your tenanted residential property.",
+      sampleBody:
+        "€180M+ acquired · 48h non-binding offer · 0% broker commission · 100% tenant continuity.",
     },
   },
 };

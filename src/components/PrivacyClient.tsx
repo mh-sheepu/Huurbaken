@@ -11,7 +11,7 @@ export function PrivacyClient() {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="border-b border-hairline bg-alabaster bg-architectural-grid py-14 sm:py-20">
+      <section className="border-b border-hairline bg-alabaster py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"

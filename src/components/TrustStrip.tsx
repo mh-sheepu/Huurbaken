@@ -104,7 +104,7 @@ export function TrustStrip() {
     <section
       ref={sectionRef}
       aria-label={t.trustStrip.label}
-      className="border-y border-alabaster/10 bg-navy text-alabaster bg-navy-grid"
+      className="border-y border-alabaster/10 bg-navy text-alabaster"
     >
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-2 items-start justify-items-center gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-alabaster/15">

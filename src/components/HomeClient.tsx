@@ -13,10 +13,14 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  FileSpreadsheet,
   Home,
+  KeyRound,
   Landmark,
+  Leaf,
   Lock,
   Minus,
+  Scale,
   ShieldCheck,
   Wrench,
 } from "lucide-react";
@@ -24,6 +28,8 @@ import { useApp } from "@/context/AppContext";
 import { ValuationFlow } from "@/components/ValuationFlow";
 import { TrustStrip } from "@/components/TrustStrip";
 import { TrustBadges } from "@/components/TrustBadges";
+import { StewardshipShowcase } from "@/components/StewardshipShowcase";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import type { PropertyTypeKey } from "@/lib/i18n";
 
 const heroPropertyIcons: Record<
@@ -72,6 +78,13 @@ const categoryImages: Record<string, { src: string; alt: { nl: string; en: strin
       en: "Pre-war Dutch brick row residences suitable for long-term stewardship",
     },
   },
+};
+
+const situationIcons = {
+  tax: FileSpreadsheet,
+  succession: Scale,
+  retirement: KeyRound,
+  esg: Leaf,
 };
 
 export function HomeClient() {
@@ -166,14 +179,14 @@ export function HomeClient() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="lg:col-span-5"
             >
-              <div className="rounded-xl border border-hairline bg-surface p-6 shadow-md sm:p-7">
-                <div className="flex items-center justify-between border-b border-hairline pb-4">
+              <div className="card-institutional rounded-xl border border-hairline bg-surface p-6 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-copper">
                     {t.hero.widgetEyebrow}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-forest/10 px-2 py-0.5 text-[11px] font-semibold text-forest">
-                    <Clock className="h-3 w-3" />
-                    48h
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-forest/8 px-2.5 py-0.5 text-[11px] font-semibold text-forest">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-forest" />
+                    <span>48h</span>
                   </span>
                 </div>
 
@@ -197,7 +210,7 @@ export function HomeClient() {
                         className={`group flex cursor-pointer items-center justify-between rounded-lg border px-4 py-3.5 text-left transition-all ${
                           isSelected
                             ? "border-navy bg-navy/[0.04] ring-1 ring-navy/20"
-                            : "border-hairline bg-alabaster/50 hover:border-navy/45 hover:bg-surface"
+                            : "border-hairline bg-alabaster/55 hover:border-navy/45 hover:bg-surface hover:shadow-2xs"
                         }`}
                       >
                         <div className="flex items-center gap-3.5">
@@ -205,7 +218,7 @@ export function HomeClient() {
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors ${
                               isSelected
                                 ? "bg-navy text-alabaster"
-                                : "bg-surface text-navy border border-hairline group-hover:bg-navy group-hover:text-alabaster"
+                                : "border border-hairline bg-surface text-navy group-hover:bg-navy group-hover:text-alabaster"
                             }`}
                           >
                             <Icon className="h-4 w-4" />
@@ -225,11 +238,18 @@ export function HomeClient() {
                   })}
                 </div>
 
-                <div className="mt-5 flex items-center justify-center gap-2 border-t border-hairline pt-4 text-xs text-stone">
-                  <Lock className="h-3.5 w-3.5 text-forest" />
-                  <span>{t.hero.widgetFooter}</span>
+                <div className="mt-5 space-y-2 border-t border-hairline pt-4 text-center">
+                  <div className="flex items-center justify-center gap-2 text-xs font-medium text-ink">
+                    <Lock className="h-3.5 w-3.5 text-forest" />
+                    <span>{t.hero.widgetFooter}</span>
+                  </div>
+                  <p className="text-[11px] text-stone">{t.hero.deskStatus}</p>
                 </div>
               </div>
+
+              <p className="mt-3.5 text-center text-[11px] font-medium tracking-wide text-stone">
+                {t.hero.corridor}
+              </p>
             </motion.div>
           </div>
         </div>
@@ -245,8 +265,9 @@ export function HomeClient() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              {t.howItWorks.eyebrow}
+            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.howItWorks.eyebrow}</span>
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               {t.howItWorks.title}
@@ -260,14 +281,15 @@ export function HomeClient() {
             {t.howItWorks.steps.map((step) => (
               <div
                 key={step.number}
-                className="relative flex flex-col rounded-xl border border-hairline bg-alabaster/65 p-7 transition-shadow hover:shadow-sm"
+                className="relative flex flex-col rounded-xl border border-hairline bg-alabaster/65 p-7 transition-all hover:border-navy/25 hover:bg-alabaster"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-heading text-3xl font-bold text-navy/25 tabular-nums">
                     {step.number}
                   </span>
-                  <span className="rounded-full border border-forest/20 bg-forest/8 px-3 py-1 text-xs font-semibold text-forest">
-                    {step.duration}
+                  <span className="inline-flex items-center gap-1 rounded-full border border-forest/20 bg-forest/8 px-3 py-1 text-xs font-semibold text-forest">
+                    <Clock className="h-3 w-3" />
+                    <span>{step.duration}</span>
                   </span>
                 </div>
                 <h3 className="mt-6 text-xl font-bold text-navy">
@@ -278,6 +300,49 @@ export function HomeClient() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* VISUAL SHOWCASE SECTION (BETWEEN HOW IT WORKS & SELLER SITUATIONS) */}
+      <StewardshipShowcase />
+
+      {/* TYPICAL LANDLORD SELLER SITUATIONS */}
+      <section className="bg-surface py-18 sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+              <span className="h-[2px] w-5 bg-copper" />
+              <span>{t.sellerSituations.eyebrow}</span>
+            </p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+              {t.sellerSituations.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-base">
+              {t.sellerSituations.subtitle}
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {t.sellerSituations.items.map((item) => {
+              const Icon = situationIcons[item.key];
+              return (
+                <div
+                  key={item.key}
+                  className="flex flex-col rounded-xl border border-hairline bg-alabaster/55 p-6 shadow-2xs transition-colors hover:border-navy/30 hover:bg-alabaster"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-surface text-navy">
+                    <Icon className="h-4.5 w-4.5 text-copper" />
+                  </div>
+                  <h3 className="mt-4 font-heading text-base font-bold text-navy">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-stone sm:text-sm">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -511,8 +576,10 @@ export function HomeClient() {
                       {item.question}
                     </span>
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface text-navy transition-transform duration-200 ${
-                        isOpen ? "rotate-180 border-navy/30 bg-navy text-white" : ""
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                        isOpen
+                          ? "rotate-180 border-navy bg-navy text-white"
+                          : "border-hairline bg-surface text-navy"
                       }`}
                     >
                       <ChevronDown className="h-4 w-4" />
@@ -543,6 +610,9 @@ export function HomeClient() {
 
       {/* TRUST BADGES AFTER FAQ */}
       <TrustBadges />
+
+      {/* MOBILE SCROLL-AWARE STICKY CTA */}
+      <MobileStickyCta />
     </div>
   );
 }

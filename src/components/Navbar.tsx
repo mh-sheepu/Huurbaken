@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -12,6 +12,14 @@ export function Navbar() {
   const { locale, setLocale, t } = useApp();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navItems = [
     { href: "/", label: t.nav.home, match: "/" },
@@ -21,7 +29,13 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-alabaster/92 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-200 ${
+        scrolled
+          ? "border-hairline bg-surface/95 shadow-[0_2px_16px_-6px_rgba(15,36,57,0.12)]"
+          : "border-hairline/80 bg-alabaster/92"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -45,13 +59,16 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap text-sm font-medium transition-colors ${
+                className={`relative py-1 whitespace-nowrap text-sm font-medium transition-colors ${
                   isActive
                     ? "font-semibold text-navy"
                     : "text-stone hover:text-navy"
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <span className="absolute right-0 -bottom-[3px] left-0 h-[2px] rounded-full bg-copper" />
+                )}
               </Link>
             );
           })}
