@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Huurbaken
 
-## Getting Started
+Bilingual (**NL | EN**) institutional web application for **Huurbaken** — a fictional German residential real estate company that buys rented homes, multi-family buildings, and residential portfolios directly from property owners.
 
-First, run the development server:
+**Primary Goal:** Enable landlords to discreetly submit their property and contact details so Huurbaken can respond within 48 hours with a non-binding indicative offer.
+
+---
+
+## Brand Identity
+
+### Logo & Favicon (Custom SVG)
+Geometric safe-harbor monogram combining a pitched residential roof with a lighthouse/beacon light beam (*huur* = rent, *baken* = beacon):
+
+- **Full Horizontal Lockup:** [`public/huurbaken-logo.svg`](./public/huurbaken-logo.svg)
+- **32×32 Favicon:** [`public/favicon.svg`](./public/favicon.svg) (also wired as [`src/app/icon.svg`](./src/app/icon.svg))
+
+### Color Palette
+
+| Role | Name | Hex Code | Usage |
+| :--- | :--- | :--- | :--- |
+| Primary Brand | Deep Slate Navy | `#0F2439` | Headings, trust strip, institutional panels, footer |
+| Secondary | Architectural Forest | `#1E4D3B` | Continuity accents, checkmarks, positive comparison states |
+| Warm Accent | Terracotta Copper | `#C86D51` | Primary CTAs, beacon lantern, active step highlights |
+| Accent Hover | Deep Copper | `#B25B40` | Hover state for primary action buttons |
+| Background | Warm Alabaster | `#F8F7F4` | Editorial page canvas |
+| Surface | Pure Crisp White | `#FFFFFF` | Cards, valuation flow container, inputs |
+| Text Primary | Charcoal Ink | `#181C20` | Primary body copy |
+| Text Muted | Cool Stone | `#5A6572` | Secondary copy, captions, table labels |
+| Border | Subtle Hairline | `#E2E0D8` | Dividers, card borders, input outlines |
+
+### Typography (Google Fonts via `next/font/google`)
+
+- **Headings:** **Plus Jakarta Sans** (Weights `500`, `600`, `700`, `800`)
+- **Body & UI:** **Inter** (Weights `400`, `500`, `600` with `tabular-nums` for financial figures and counters)
+
+---
+
+## Key Features & Pages
+
+- **Instant Bilingual Switching (`NL | EN`):** Persistent language toggle in the sticky navbar (`useSyncExternalStore` + `localStorage`) that switches all copy instantaneously without losing progress in the 3-step lead form.
+- **Interactive 3-Step Property Valuation & Lead Capture Flow (`/#waardebepaling`):**
+  1. **Step 1 — Property Type:** Single rented apartment, rented house, multi-family building, or portfolio (also pre-selectable directly from the Hero quick-start widget).
+  2. **Step 2 — Key Details:** City/postal code, unit count, approximate annual net rent (*kale jaarhuur*) with live preliminary indicative range preview, and desired handover timeline.
+  3. **Step 3 — Owner Contact Details:** Full name, email, phone, optional notes, GDPR/AVG consent validation, and confirmation view with reference ID and 48-hour next-step timeline.
+- **Home (`/`):** Hero with embedded Step 1 quick-start widget, centered animated viewport counter Trust Strip (`€180M+`, `48h`, `0%`, `100%`), 3-step How It Works, Huurbaken vs. Traditional Broker comparison (stacked cards on mobile, table on tablet/desktop), What We Buy cards with editorial architectural photography, Valuation Flow, FAQ Accordion, and Institutional Trust Badges.
+- **About (`/over-ons`):** German institutional capital backing, long-term buy-and-hold (*Bestandshalter*) philosophy, and acquisition criteria.
+- **Recent Acquisitions (`/transacties`):** Filterable illustrative case studies clearly marked as test data.
+- **Privacy (`/privacy`):** GDPR / AVG compliance page.
+- **Fully Responsive:** Tailored layouts across phone (`320px+`), tablet (`640px–1023px`), and desktop (`1024px+`).
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16.5.0 (App Router, Turbopack, Cache Components)
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **UI & Motion:** `lucide-react`, `framer-motion`, Next.js `<Image>` optimization
+
+---
+
+## Local Development & Verification
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ready for zero-config deployment on Vercel.
