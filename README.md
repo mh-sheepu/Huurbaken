@@ -43,6 +43,7 @@ Geometric safe-harbor monogram combining a pitched residential roof with a light
   2. **Step 2 — Key Details:** City/postal code, unit count, approximate annual net rent (*kale jaarhuur*) with live preliminary indicative range preview, and desired handover timeline.
   3. **Step 3 — Owner Contact Details:** Full name, email, phone, optional notes, GDPR/AVG consent validation, and confirmation view with reference ID and 48-hour next-step timeline.
 - **Home (`/`):** Hero with embedded Step 1 quick-start widget, centered animated viewport counter Trust Strip (`€180M+`, `48h`, `0%`, `100%`), 3-step How It Works, Huurbaken vs. Traditional Broker comparison (stacked cards on mobile, table on tablet/desktop), What We Buy cards with editorial architectural photography, Valuation Flow, FAQ Accordion, and Institutional Trust Badges.
+- **How It Works (`/werkwijze`):** Detailed 4-phase acquisition roadmap, documentation checklist, and off-market safeguards.
 - **About (`/over-ons`):** German institutional capital backing, long-term buy-and-hold (*Bestandshalter*) philosophy, and acquisition criteria.
 - **Recent Acquisitions (`/transacties`):** Filterable illustrative case studies clearly marked as test data.
 - **Contact (`/contact`):** Direct confidential contact desk with Amsterdam & Frankfurt office details and server-validated `/api/contact` form.

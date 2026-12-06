@@ -72,7 +72,7 @@ function AnimatedCounter({
   return (
     <span
       ref={spanRef}
-      className="font-heading text-2xl font-bold tracking-tight text-white tabular-nums sm:text-4xl lg:text-[2.6rem]"
+      className="font-heading text-2xl font-bold tracking-tight text-white tabular-nums sm:text-3xl lg:text-4xl"
     >
       {`${config.prefix}${config.to}${config.suffix}`}
     </span>
@@ -106,8 +106,8 @@ export function TrustStrip() {
       aria-label={t.trustStrip.label}
       className="border-y border-alabaster/10 bg-navy text-alabaster"
     >
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid grid-cols-2 items-start justify-items-center gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-alabaster/15">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid grid-cols-2 items-start justify-items-center gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-alabaster/15">
           {t.trustStrip.metrics.map((metric, idx) => (
             <motion.div
               key={idx}

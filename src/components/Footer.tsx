@@ -80,7 +80,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/#werkwijze"
+                    href="/werkwijze"
                     className="text-alabaster/80 transition-colors hover:text-white"
                   >
                     {t.nav.howItWorks}

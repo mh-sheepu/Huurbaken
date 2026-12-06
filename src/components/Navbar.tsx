@@ -8,6 +8,60 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { HuurbakenLogo } from "@/components/HuurbakenLogo";
 
+function LanguageSwitch({
+  locale,
+  onSelect,
+  ariaLabel,
+  compact = false,
+}: {
+  locale: "nl" | "en";
+  onSelect: (next: "nl" | "en") => void;
+  ariaLabel: string;
+  compact?: boolean;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className="relative inline-grid shrink-0 grid-cols-2 items-center rounded-md border border-hairline bg-surface p-0.5 shadow-2xs"
+    >
+      {/* Smooth sliding Deep Slate Navy indicator pill */}
+      <motion.span
+        aria-hidden="true"
+        initial={false}
+        animate={{ x: locale === "nl" ? "0%" : "100%" }}
+        transition={{ duration: 0.42, ease: [0.25, 0.1, 0.25, 1] }}
+        className="pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded bg-navy shadow-2xs"
+      />
+
+      <button
+        type="button"
+        onClick={() => onSelect("nl")}
+        aria-pressed={locale === "nl"}
+        className={`relative z-10 cursor-pointer rounded text-center text-xs font-semibold tracking-wide transition-colors duration-300 ${
+          compact ? "px-2.5 py-1" : "px-3 py-1"
+        } ${
+          locale === "nl" ? "text-alabaster" : "text-stone hover:text-navy"
+        }`}
+      >
+        NL
+      </button>
+      <button
+        type="button"
+        onClick={() => onSelect("en")}
+        aria-pressed={locale === "en"}
+        className={`relative z-10 cursor-pointer rounded text-center text-xs font-semibold tracking-wide transition-colors duration-300 ${
+          compact ? "px-2.5 py-1" : "px-3 py-1"
+        } ${
+          locale === "en" ? "text-alabaster" : "text-stone hover:text-navy"
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
+}
+
 export function Navbar() {
   const { locale, setLocale, t } = useApp();
   const pathname = usePathname();
@@ -23,7 +77,7 @@ export function Navbar() {
 
   const navItems = [
     { href: "/", label: t.nav.home, match: "/" },
-    { href: "/#werkwijze", label: t.nav.howItWorks, match: "/#werkwijze" },
+    { href: "/werkwijze", label: t.nav.howItWorks, match: "/werkwijze" },
     { href: "/over-ons", label: t.nav.about, match: "/over-ons" },
     { href: "/transacties", label: t.nav.transactions, match: "/transacties" },
     { href: "/contact", label: t.nav.contact, match: "/contact" },
@@ -77,36 +131,11 @@ export function Navbar() {
 
         {/* Desktop Right Controls (1024px+) */}
         <div className="hidden items-center gap-3.5 lg:flex xl:gap-4">
-          <div
-            role="group"
-            aria-label={t.nav.languageLabel}
-            className="inline-flex shrink-0 items-center rounded-md border border-hairline bg-surface p-0.5 shadow-2xs"
-          >
-            <button
-              type="button"
-              onClick={() => setLocale("nl")}
-              aria-pressed={locale === "nl"}
-              className={`cursor-pointer rounded px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors ${
-                locale === "nl"
-                  ? "bg-navy text-alabaster"
-                  : "text-stone hover:text-navy"
-              }`}
-            >
-              NL
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              aria-pressed={locale === "en"}
-              className={`cursor-pointer rounded px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors ${
-                locale === "en"
-                  ? "bg-navy text-alabaster"
-                  : "text-stone hover:text-navy"
-              }`}
-            >
-              EN
-            </button>
-          </div>
+          <LanguageSwitch
+            locale={locale}
+            onSelect={setLocale}
+            ariaLabel={t.nav.languageLabel}
+          />
 
           <Link
             href="/#waardebepaling"
@@ -119,36 +148,12 @@ export function Navbar() {
 
         {/* Phone & Tablet Controls (<1024px) */}
         <div className="flex items-center gap-2.5 sm:gap-3 lg:hidden">
-          <div
-            role="group"
-            aria-label={t.nav.languageLabel}
-            className="inline-flex items-center rounded-md border border-hairline bg-surface p-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => setLocale("nl")}
-              aria-pressed={locale === "nl"}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-semibold ${
-                locale === "nl"
-                  ? "bg-navy text-alabaster"
-                  : "text-stone"
-              }`}
-            >
-              NL
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              aria-pressed={locale === "en"}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-semibold ${
-                locale === "en"
-                  ? "bg-navy text-alabaster"
-                  : "text-stone"
-              }`}
-            >
-              EN
-            </button>
-          </div>
+          <LanguageSwitch
+            locale={locale}
+            onSelect={setLocale}
+            ariaLabel={t.nav.languageLabel}
+            compact
+          />
 
           <Link
             href="/#waardebepaling"

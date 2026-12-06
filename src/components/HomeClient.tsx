@@ -122,7 +122,7 @@ export function HomeClient() {
           <div className="absolute inset-0 bg-gradient-to-b from-alabaster/40 via-transparent to-alabaster/80" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Column */}
             <motion.div
@@ -560,67 +560,77 @@ export function HomeClient() {
 
       {/* FAQ ACCORDION */}
       <section id="faq" className="scroll-mt-24 bg-surface py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Reveal direction="up" className="text-center">
-            <p className="inline-flex items-center justify-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
-              <span className="h-[2px] w-5 bg-copper" />
-              <span>{t.faq.eyebrow}</span>
-              <span className="h-[2px] w-5 bg-copper" />
-            </p>
-            <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
-              {t.faq.title}
-            </h2>
-            <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
-              {t.faq.subtitle}
-            </p>
-          </Reveal>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <Reveal direction="left" className="lg:col-span-4 lg:sticky lg:top-28">
+              <p className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest">
+                <span className="h-[2px] w-5 bg-copper" />
+                <span>{t.faq.eyebrow}</span>
+              </p>
+              <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-navy sm:text-3xl lg:text-4xl">
+                {t.faq.title}
+              </h2>
+              <p className="mt-3.5 text-sm leading-relaxed text-stone sm:mt-4 sm:text-base">
+                {t.faq.subtitle}
+              </p>
+              <div className="mt-6">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-navy underline decoration-copper/60 underline-offset-4 transition-colors hover:text-copper"
+                >
+                  <span>{t.nav.contact}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Reveal>
 
-          <Reveal direction="up" delay={0.1}>
-            <div className="mt-12 divide-y divide-hairline rounded-xl border border-hairline bg-alabaster/45">
-              {t.faq.items.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={idx} className="px-5 py-4 sm:px-8 sm:py-5">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
-                    >
-                      <span className="font-heading text-base font-semibold text-navy sm:text-lg">
-                        {item.question}
-                      </span>
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
-                          isOpen
-                            ? "rotate-180 border-navy bg-navy text-white"
-                            : "border-hairline bg-surface text-navy"
-                        }`}
+            <Reveal direction="right" delay={0.08} className="lg:col-span-8">
+              <div className="divide-y divide-hairline rounded-xl border border-hairline bg-alabaster/45">
+                {t.faq.items.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={idx} className="px-5 py-4 sm:px-8 sm:py-5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                       >
-                        <ChevronDown className="h-4 w-4" />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.22 }}
-                          className="overflow-hidden"
+                        <span className="font-heading text-base font-semibold text-navy sm:text-lg">
+                          {item.question}
+                        </span>
+                        <span
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                            isOpen
+                              ? "rotate-180 border-navy bg-navy text-white"
+                              : "border-hairline bg-surface text-navy"
+                          }`}
                         >
-                          <p className="pt-3.5 pr-2 text-sm leading-relaxed text-stone sm:pt-4 sm:pr-10 sm:text-base">
-                            {item.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </Reveal>
+                          <ChevronDown className="h-4 w-4" />
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden"
+                          >
+                            <p className="pt-3.5 pr-2 text-sm leading-relaxed text-stone sm:pt-4 sm:pr-10 sm:text-base">
+                              {item.answer}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 

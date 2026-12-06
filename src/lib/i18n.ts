@@ -416,6 +416,47 @@ export interface Dictionary {
       sendAnother: string;
     };
   };
+  howItWorksPage: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    roadmapEyebrow: string;
+    roadmapTitle: string;
+    roadmapSubtitle: string;
+    phases: {
+      step: string;
+      timing: string;
+      title: string;
+      description: string;
+      ownerEffort: string;
+      huurbakenHandles: string;
+    }[];
+    docsEyebrow: string;
+    docsTitle: string;
+    docsSubtitle: string;
+    stageInitial: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      items: string[];
+    };
+    stageClosing: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      items: string[];
+    };
+    guaranteesEyebrow: string;
+    guaranteesTitle: string;
+    guarantees: {
+      key: "discretion" | "certainty" | "tenants";
+      title: string;
+      description: string;
+    }[];
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaButton: string;
+  };
 }
 
 export const dictionaries: Record<Locale, Dictionary> = {
@@ -1260,6 +1301,105 @@ export const dictionaries: Record<Locale, Dictionary> = {
         sendAnother: "Nieuw bericht sturen",
       },
     },
+    howItWorksPage: {
+      eyebrow: "Onze Werkwijze",
+      title: "Van eerste aanvraag tot zekere notariële overdracht — stap voor stap",
+      lead: "Het verkopen van verhuurd woonvastgoed hoeft geen maandenlang traject vol bezichtigingen en onzekere financiering te zijn. Ontdek hoe Huurbaken iedere transactie snel, discreet en transparant afwikkelt.",
+      roadmapEyebrow: "Transactietijdlijn",
+      roadmapTitle: "Vier overzichtelijke fases, één vast aanspreekpunt",
+      roadmapSubtitle:
+        "U bepaalt het tempo. Van een eerste indicatie binnen 48 uur tot een notariële levering binnen 21 dagen of op een door u gekozen datum.",
+      phases: [
+        {
+          step: "01",
+          timing: "Dag 1 · 2 minuten",
+          title: "Discrete aanmelding van uw kerngegevens",
+          description:
+            "Via ons korte formulier of een vertrouwelijk gesprek deelt u het objecttype, de locatie, het aantal eenheden en de indicatieve kale jaarhuur.",
+          ownerEffort: "Geen taxatie of documenten nodig voor een eerste indicatie.",
+          huurbakenHandles: "Directe toewijzing aan een senior acquisitiemanager.",
+        },
+        {
+          step: "02",
+          timing: "Binnen 48 uur",
+          title: "Transparant, vrijblijvend indicatief bod",
+          description:
+            "Wij analyseren kadastrale gegevens, referentietransacties en actuele huurstroom op afstand en sturen u een helder onderbouwd voorstel.",
+          ownerEffort: "In alle rust beoordelen — volledig vrijblijvend.",
+          huurbakenHandles: "Markt- en rendementsanalyse op basis van eigen data.",
+        },
+        {
+          step: "03",
+          timing: "Week 1 – 2",
+          title: "Eén discrete opname & snelle due diligence",
+          description:
+            "Bij interesse plannen wij één korte, onopvallende opname in overleg met u en controleren onze juristen de huurovereenkomsten en eigendomsstukken.",
+          ownerEffort: "Geen open huizen of herhaalde bezichtigingen.",
+          huurbakenHandles: "Volledige juridische toetsing en concept-koopakte.",
+        },
+        {
+          step: "04",
+          timing: "Vanaf dag 21",
+          title: "Ondertekening zonder financieringsvoorbehoud & notaris",
+          description:
+            "Wij tekenen zonder voorbehoud van financiering. De levering en uitbetaling verlopen via een Nederlandse notaris naar keuze op uw voorkeursdatum.",
+          ownerEffort: "U kiest de passeerdatum passend bij uw fiscale planning.",
+          huurbakenHandles: "Notariële afwikkeling én nette kennismaking met huurders.",
+        },
+      ],
+      docsEyebrow: "Documentatie",
+      docsTitle: "Wat heeft u wanneer nodig?",
+      docsSubtitle:
+        "Wij houden de administratieve last voor u minimaal. Voor een eerste indicatief bod hoeft u nog geen enkel dossier aan te leveren.",
+      stageInitial: {
+        badge: "Stap 1 · Voor uw 48-uurs bod",
+        title: "Alleen de basisgegevens",
+        subtitle: "Geen bijlagen of uitgebreide spreadsheets nodig om te starten.",
+        items: [
+          "Type verhuurd object (appartement, woning, pand of portefeuille)",
+          "Plaatsnaam of postcode en globaal aantal eenheden",
+          "Indicatieve kale jaarhuur en gewenste overdrachtstermijn",
+          "Uw voorkeur voor vertrouwelijk contact",
+        ],
+      },
+      stageClosing: {
+        badge: "Stap 2 · Vóór definitieve koopakte",
+        title: "Standaard eigendoms- & huurstukken",
+        subtitle: "Ons team helpt u desgewenst met het verzamelen bij de notaris of VvE.",
+        items: [
+          "Kopieën van lopende huurovereenkomsten en actuele huurlijst",
+          "Recente VvE-stukken (indien het een appartementsrecht betreft)",
+          "Beschikbaar energielabel of eventuele erfpachtvoorwaarden",
+          "Overzicht van waarborgsommen voor de notariële afrekening",
+        ],
+      },
+      guaranteesEyebrow: "Onze Belofte",
+      guaranteesTitle: "Waarom ons proces rust geeft aan verhuurders",
+      guarantees: [
+        {
+          key: "discretion",
+          title: "100% Off-Market Discretie",
+          description:
+            "Geen bord in de tuin, geen plaatsing op Funda en geen enkel contact met uw huurders zonder uw voorafgaande schriftelijke toestemming.",
+        },
+        {
+          key: "certainty",
+          title: "Zekerheid uit Eigen Kapitaal",
+          description:
+            "Dankzij langjarig Duits institutioneel vermogen kopen wij zonder bankfinanciering en zonder financieringsvoorbehoud.",
+        },
+        {
+          key: "tenants",
+          title: "Respectvolle Overgang voor Huurders",
+          description:
+            "Bestaande huurcontracten blijven 100% onaangetast en wij verzorgen een persoonlijke, zorgvuldige introductie na overdracht.",
+        },
+      ],
+      ctaTitle: "Klaar voor een vrijblijvende eerste indicatie?",
+      ctaSubtitle:
+        "Deel binnen twee minuten uw basisgegevens en ontvang binnen 48 uur een transparant voorstel.",
+      ctaButton: "Start 3-stappen waardebepaling",
+    },
   },
   en: {
     meta: {
@@ -2101,6 +2241,105 @@ export const dictionaries: Record<Locale, Dictionary> = {
         note: "Note: This is an interactive demonstration submission (test data only) with no persistent storage of personal data.",
         sendAnother: "Send another message",
       },
+    },
+    howItWorksPage: {
+      eyebrow: "How It Works",
+      title: "From initial inquiry to certain notary closing — step by step",
+      lead: "Selling tenanted residential property does not have to take months of public viewings and uncertain bank approvals. See how Huurbaken executes every acquisition quickly, discreetly, and transparently.",
+      roadmapEyebrow: "Transaction Roadmap",
+      roadmapTitle: "Four structured phases, one dedicated acquisition lead",
+      roadmapSubtitle:
+        "You set the pace — from an indicative valuation within 48 hours to a direct notary transfer in as little as 21 days or on your preferred tax date.",
+      phases: [
+        {
+          step: "01",
+          timing: "Day 1 · 2 minutes",
+          title: "Confidential submission of key details",
+          description:
+            "Share your property type, city or postal code, unit count, and approximate annual net rent via our short form or a discreet call.",
+          ownerEffort: "Zero documents or formal appraisals needed upfront.",
+          huurbakenHandles: "Immediate assignment to a senior acquisition manager.",
+        },
+        {
+          step: "02",
+          timing: "Within 48 hours",
+          title: "Transparent, non-binding indicative offer",
+          description:
+            "We underwrite land registry records, comparable sales, and rental cash flows remotely and deliver a clear, grounded indicative valuation.",
+          ownerEffort: "Review on your own terms — 100% free and non-binding.",
+          huurbakenHandles: "Full desktop underwriting backed by live market data.",
+        },
+        {
+          step: "03",
+          timing: "Weeks 1 – 2",
+          title: "Single discreet inspection & streamlined due diligence",
+          description:
+            "If our indicative price fits your expectations, we arrange one brief, low-profile site visit and our in-house legal team reviews the leases.",
+          ownerEffort: "No open houses or repeated tenant disruption.",
+          huurbakenHandles: "In-house legal review and draft purchase agreement.",
+        },
+        {
+          step: "04",
+          timing: "From Day 21",
+          title: "Unconditional signing & Dutch civil-law notary closing",
+          description:
+            "We sign without financing contingencies. Title transfer and escrow payout run through a Dutch notary of your choice on your target date.",
+          ownerEffort: "Select the handover date that matches your tax calendar.",
+          huurbakenHandles: "Notary coordination and respectful tenant onboarding.",
+        },
+      ],
+      docsEyebrow: "Documentation",
+      docsTitle: "What do you need — and when?",
+      docsSubtitle:
+        "We keep administrative effort to an absolute minimum. You do not need to upload a single file to receive your 48-hour indicative offer.",
+      stageInitial: {
+        badge: "Stage 1 · For your 48h offer",
+        title: "Just the essentials",
+        subtitle: "No attachments or spreadsheets required to get started.",
+        items: [
+          "Property category (apartment, house, multi-family, or portfolio)",
+          "City or postal code and approximate unit count",
+          "Estimated annual net rent (kale jaarhuur) and desired timeline",
+          "Your preferred confidential contact channel",
+        ],
+      },
+      stageClosing: {
+        badge: "Stage 2 · Ahead of final purchase deed",
+        title: "Standard lease & title documents",
+        subtitle: "Our team gladly assists in gathering records with your notary or HOA.",
+        items: [
+          "Copies of existing lease agreements and current rent roll",
+          "Recent HOA (VvE) documents if selling an apartment right",
+          "Available energy label or ground-lease terms (if applicable)",
+          "Tenant deposit overview for transparent notary settlement",
+        ],
+      },
+      guaranteesEyebrow: "Built-In Safeguards",
+      guaranteesTitle: "Why landlords trust our direct acquisition process",
+      guarantees: [
+        {
+          key: "discretion",
+          title: "100% Off-Market Discretion",
+          description:
+            "No public portals, no signage, and never any outreach to sitting tenants or neighbors without your explicit written approval.",
+        },
+        {
+          key: "certainty",
+          title: "Direct Equity Certainty",
+          description:
+            "Backed by long-term German institutional capital, we execute without bank loans and without financing contingencies.",
+        },
+        {
+          key: "tenants",
+          title: "Respectful Tenant Transition",
+          description:
+            "Existing leases remain 100% intact and our property team provides a calm, respectful introduction after notary transfer.",
+        },
+      ],
+      ctaTitle: "Ready for a transparent, non-binding valuation?",
+      ctaSubtitle:
+        "Share your core property details in two minutes and receive an indicative offer within 48 hours.",
+      ctaButton: "Start 3-Step Valuation",
     },
   },
 };
